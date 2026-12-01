@@ -1,8 +1,11 @@
 // Pricing questions, shared by the pricing page and its machine-readable twin at /pricing.md.
+import { MARKETING_ALLOWANCE, MARKETING_PACKS } from './catalog'
 import { GUARANTEE_DAYS, PLATFORM_FEE_BPS, REFERRAL_REWARD_MONTHS, SUPPORT_EMAIL } from './site'
 
 /** "0.5" for 50 basis points. */
 export const feePct = (PLATFORM_FEE_BPS / 100).toFixed(1).replace(/\.0$/, '')
+
+const n = (value: number) => value.toLocaleString('en-US')
 
 export const PRICING_FAQS: { q: string; a: string }[] = [
   {
@@ -32,6 +35,10 @@ export const PRICING_FAQS: { q: string; a: string }[] = [
   {
     q: 'Are there fees on payments I collect from customers?',
     a: `Only when a customer pays online. Fork keeps a ${feePct}% platform fee on the pre-tax amount and Stripe charges its card or bank processing fee. Invoices you settle outside Fork carry no fee at all. Surprise bags are the one exception: Fork keeps 5% of the bags and the customer pays a $1.49 service fee per order.`,
+  },
+  {
+    q: 'How many marketing emails come with my plan?',
+    a: `Email marketing is on every plan, and one email to one person uses one. Each month your company gets ${n(MARKETING_ALLOWANCE.free)} on Free, ${n(MARKETING_ALLOWANCE.essential)} on Essential, ${n(MARKETING_ALLOWANCE.pro)} on Pro and ${n(MARKETING_ALLOWANCE.premium)} on Premium, however many locations you have. Past that, an owner buys a pack: ${MARKETING_PACKS.map((p) => `${n(p.emails)} for $${p.price}`).join(', ')}. Bought emails never expire. Order, invoice and receipt emails never count.`,
   },
   {
     q: 'What payment methods do you accept for the subscription?',

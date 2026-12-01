@@ -11,6 +11,7 @@ import {
   Clock,
   Croissant,
   FileSignature,
+  Mail,
   Megaphone,
   MessageSquare,
   MessagesSquare,
@@ -42,6 +43,7 @@ import {
   InvoicePreview,
   LearningPreview,
   LinksPreview,
+  MarketingPreview,
   PeoplePreview,
   PerformancePreview,
   ReceivingPreview,
@@ -63,7 +65,7 @@ import { CTA_PRIMARY, PLATFORM_FEE_BPS, REGISTER_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const description =
-  'Every Fork product: scheduling, timecards, chat, performance reviews, people & HR, hiring, SOPs and checklists, reminders, an app blocker for shifts, a link page and QR codes for every location, the feed, learning, reports, the AI assistant, ordering from vendors, receiving, selling and invoicing customers, an online storefront with guest checkout, surprise bags of what is left today, delivery routes and service calls.'
+  'Every Fork product: scheduling, timecards, chat, performance reviews, people & HR, hiring, SOPs and checklists, reminders, an app blocker for shifts, a link page and QR codes for every location, the feed, learning, reports, the AI assistant, ordering from vendors, receiving, selling and invoicing customers, an online storefront with guest checkout, surprise bags of what is left today, email marketing, delivery routes and service calls.'
 
 export const metadata: Metadata = {
   title: 'Products — Fork | Scheduling, Reviews, SOPs, Supply, Sales & More',
@@ -131,6 +133,7 @@ const chapters: Chapter[] = [
       { id: 'routes', label: 'Delivery routes', tier: 'free', Icon: Truck },
       { id: 'services', label: 'Service calls', tier: 'free', Icon: Wrench },
       { id: 'surprise-bags', label: 'Surprise bags', tier: 'free', Icon: Croissant, badge: 'New' },
+      { id: 'email-marketing', label: 'Email marketing', tier: 'free', Icon: Mail, badge: 'New' },
     ],
   },
 ]
@@ -533,6 +536,19 @@ export default function ProductsPage() {
         previewTitle="Fork · Surprise bags"
         href="/surprise-bags"
         hrefLabel="Explore surprise bags"
+      />
+      <FeatureRow
+        id="email-marketing"
+        className="scroll-mt-36"
+        badge="New"
+        plan="free"
+        title="Bring your regulars back, by email"
+        lede="Guests join from your Wi-Fi, your location page or a surprise bag order. Write from blocks or let Sauce draft it, and see what each email brought in."
+        bullets={['Customers and vendors brought in with Sync contacts', 'Automations that welcome a new guest by themselves', 'Opens, clicks and the orders made in the week after']}
+        preview={<MarketingPreview />}
+        previewTitle="Fork · Marketing"
+        href="/email-marketing"
+        hrefLabel="Explore email marketing"
       />
 
       <CtaSection title="See it with your own team" lede="Ordering and selling are free. Team tools from $39 per location." />
