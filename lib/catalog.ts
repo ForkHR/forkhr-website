@@ -44,7 +44,7 @@ export const TIERS: Tier[] = [
       'Vendor & customer chat, with email bridge',
       'Delivery routes with proof of delivery',
       'Unlimited catalog items & locations',
-      'Link page & QR codes for every location',
+      'Guest page & QR codes for every location',
       marketingEmails('free'),
     ],
     cta: 'Start for free',
@@ -218,7 +218,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     label: 'Customers',
     features: [
-      { key: 'marketing', label: 'Email marketing: contacts, emails and automations', minTier: 'free', note: 'Guests join from your Wi-Fi, your location page or a surprise bag checkout' },
+      { key: 'marketing', label: 'Email marketing: contacts, emails and automations', minTier: 'free', note: 'Guests join from your Wi-Fi, your guest page or a surprise bag checkout' },
       {
         key: 'marketing-emails',
         label: 'Marketing emails each month, for the whole company',
@@ -227,9 +227,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         note: 'More in packs from $5 for 1,000. Order and invoice emails never count',
       },
       { key: 'marketing-sauce', label: 'Marketing emails drafted by Sauce', minTier: 'premium' },
-      { key: 'links', label: 'A link page for each location', minTier: 'free', note: 'Review, directions, call, Wi-Fi, hiring and your own buttons' },
-      { key: 'link-codes', label: 'Links & QR codes, with scans and presses counted', minTier: 'free' },
-      { key: 'review-links', label: 'Links that open your Google review form', minTier: 'free' },
+      { key: 'links', label: 'Guest pages: a page for each location', minTier: 'free', note: 'Review, directions, call, Wi-Fi, hiring and your own buttons' },
+      { key: 'link-codes', label: 'QR codes, with scans and presses counted', minTier: 'free' },
+      { key: 'review-links', label: 'QR codes that open your Google review form', minTier: 'free' },
       { key: 'public-surveys', label: 'Customer surveys by link, with low-rating alerts', minTier: 'pro' },
       { key: 'healthInspections', label: 'Health inspection results', minTier: 'essential', note: 'New York City only for now' },
     ],

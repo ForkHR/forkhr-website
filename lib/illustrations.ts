@@ -211,11 +211,11 @@ export const SERVICE_VISIT: Illustration = {
 
 /**
  * The Locations page's drawings: Juniper Coffee (Main St and Harbor St, Brooklyn) from the outside.
- * Labels are the app's: the link page as the server draws it (backend/utils/linkPageHtml.js: the
+ * Labels are the app's: the guest page as the server draws it (backend/utils/linkPageHtml.js: the
  * round mark, the place with "Open today 7 AM – 6 PM", the pill buttons "Review us on Google",
  * "Get directions", "Call us", "We're hiring", the Wi-Fi card, "Made with Fork"), a link's sheet
- * ("Share it", "Last 30 days": opens, by QR code, by the link, "Buttons pressed"), the Links list
- * (Opens: "The link page" / "The Google review form"), the public survey ("Which shop did you
+ * ("Share it", "Last 30 days": opens, by QR code, by the link, "Buttons pressed"), the Guest pages list
+ * (Opens: "The guest page" / "The Google review form"), the public survey ("Which shop did you
  * visit?", 0 to 10, the "Low rating" notification to the author and the shop's manager) and the
  * health inspection notice ("New health inspection at Main St"). Fork never reads the reviews
  * themselves and never asks only happy customers: everyone gets the same link.
@@ -224,16 +224,16 @@ export const LOCATIONS: Illustration[] = [
   {
     src: '/illustrations/locations-counter.webp',
     ...size,
-    alt: "Illustration of a café counter with a QR stand reading Scan for Wi-Fi, reviews & more, beside a phone showing Juniper Coffee's Main St link page with Review us on Google, Get directions, Call us, We're hiring and the Wi-Fi network and password",
+    alt: "Illustration of a café counter with a QR stand reading Scan for Wi-Fi, reviews & more, beside a phone showing Juniper Coffee's Main St guest page with Review us on Google, Get directions, Call us, We're hiring and the Wi-Fi network and password",
     title: 'A QR code on the counter',
-    text: "The code opens the shop's own page: review, directions, call, Wi-Fi and hiring, filled in from the location.",
+    text: "The code opens the shop's own guest page: review, directions, call, Wi-Fi and hiring, filled in from the location.",
   },
   {
     src: '/illustrations/locations-review.webp',
     ...size,
-    alt: "Illustration of a café table with a flat white, a croissant and a receipt printed with a QR code and How was your visit? Leave us a review, beside the sheet for the Receipt QR link that opens the Google review form, with 88 opens in the last 30 days",
+    alt: "Illustration of a café table with a flat white, a croissant and a receipt printed with a QR code and How was your visit? Leave us a review, beside the sheet for the Receipt QR code that opens the Google review form, with 88 opens in the last 30 days",
     title: 'Straight to your Google review form',
-    text: "A link can skip the page and open the shop's Google review form. Print it on a receipt or a table card; everyone gets the same link.",
+    text: "A code can skip the guest page and open the shop's Google review form. Print it on a receipt or a table card; everyone gets the same link.",
   },
   {
     src: '/illustrations/locations-survey.webp',
@@ -245,9 +245,9 @@ export const LOCATIONS: Illustration[] = [
   {
     src: '/illustrations/locations-links.webp',
     ...size,
-    alt: "Illustration of Juniper Coffee's Links list, four links with their location, what each opens and its opens in the last 30 days, beside the Counter stand link's 312 opens and the buttons people pressed",
+    alt: "Illustration of Juniper Coffee's Guest pages list, the guest pages of Main St and Harbor St with their QR codes under them and each one's opens in the last 30 days, beside the Counter stand code's 312 opens and the buttons people pressed",
     title: 'Every code, counted',
-    text: 'Each link knows whether it was scanned or clicked, and the page counts which buttons people press. Nothing is kept about who.',
+    text: 'Each code knows whether it was scanned or clicked, and the guest page counts which buttons people press. Nothing is kept about who.',
   },
   {
     src: '/illustrations/locations-inspection.webp',
@@ -379,9 +379,9 @@ export const EMAIL_MARKETING: Illustration[] = [
   {
     src: '/illustrations/marketing-join.webp',
     ...size,
-    alt: "Illustration of a window seat at Juniper Coffee with a Free Wi-Fi table tent and its QR code, a phone showing the location page's Wi-Fi sheet, Enter your email to see the password for Juniper Guest, with an email typed in, Show password and Skip and show the password, beside Marketing's Contacts: 1,086 subscribed, Sam Ortiz just joined as a guest from Wi-Fi at the window table, then guests from Get updates and a surprise bag checkout and a wholesale customer",
+    alt: "Illustration of a window seat at Juniper Coffee with a Free Wi-Fi table tent and its QR code, a phone showing the guest page's Wi-Fi sheet, Enter your email to see the password for Juniper Guest, with an email typed in, Show password and Skip and show the password, beside Marketing's Contacts: 1,086 subscribed, Sam Ortiz just joined as a guest from Wi-Fi at the window table, then guests from Get updates and a surprise bag checkout and a wholesale customer",
     title: 'Guests join from your Wi-Fi',
-    text: 'Ask for an email before the Wi-Fi password, put a Get updates box on your location page, or tick a box at the surprise bag checkout.',
+    text: 'Ask for an email before the Wi-Fi password, put a Get updates box on your guest page, or tick a box at the surprise bag checkout.',
   },
   {
     src: '/illustrations/marketing-write.webp',

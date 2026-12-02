@@ -65,7 +65,7 @@ import { CTA_PRIMARY, PLATFORM_FEE_BPS, REGISTER_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const description =
-  'Every Fork product: scheduling, timecards, chat, performance reviews, people & HR, hiring, SOPs and checklists, reminders, an app blocker for shifts, a link page and QR codes for every location, the feed, learning, reports, the AI assistant, ordering from vendors, receiving, selling and invoicing customers, an online storefront with guest checkout, surprise bags of what is left today, email marketing, delivery routes and service calls.'
+  'Every Fork product: scheduling, timecards, chat, performance reviews, people & HR, hiring, SOPs and checklists, reminders, an app blocker for shifts, a guest page and QR codes for every location, the feed, learning, reports, the AI assistant, ordering from vendors, receiving, selling and invoicing customers, an online storefront with guest checkout, surprise bags of what is left today, email marketing, delivery routes and service calls.'
 
 export const metadata: Metadata = {
   title: 'Products — Fork | Scheduling, Reviews, SOPs, Supply, Sales & More',
@@ -382,10 +382,10 @@ export default function ProductsPage() {
         badge="New"
         plan="free"
         title="Every shop, one scan away"
-        lede="A link page for each location with its review, directions, call, Wi-Fi and hiring buttons, and QR codes that count every scan."
+        lede="A guest page for each location with its review, directions, call, Wi-Fi and hiring buttons, and QR codes that count every scan."
         bullets={['A link straight to your Google review form', 'Customer surveys by link, by shop (Pro)', 'New York City health inspections (Essential)']}
         preview={<LinksPreview />}
-        previewTitle="Fork · Links"
+        previewTitle="Fork · Guest pages"
         href="/locations"
         hrefLabel="Explore locations"
       />
@@ -543,7 +543,7 @@ export default function ProductsPage() {
         badge="New"
         plan="free"
         title="Bring your regulars back, by email"
-        lede="Guests join from your Wi-Fi, your location page or a surprise bag order. Write from blocks or let Sauce draft it, and see what each email brought in."
+        lede="Guests join from your Wi-Fi, your guest page or a surprise bag order. Write from blocks or let Sauce draft it, and see what each email brought in."
         bullets={['Customers and vendors brought in with Sync contacts', 'Automations that welcome a new guest by themselves', 'Opens, clicks and the orders made in the week after']}
         preview={<MarketingPreview />}
         previewTitle="Fork · Marketing"

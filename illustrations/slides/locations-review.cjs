@@ -1,4 +1,4 @@
-// Locations → Links: a link that skips the page and opens the shop's Google review form.
+// Locations → Guest pages: a QR code that skips the guest page and opens the shop's Google review form.
 // The card is the web's link sheet (frontend/src/pages/link/LinkSheet.jsx): "What it opens" is
 // "The Google review form" for a review link (a filled star in the list), "Share it" holds the QR
 // code, the short address, "Copy link" and "Download QR code"; "Last 30 days" counts opens, "by QR

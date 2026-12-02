@@ -145,13 +145,13 @@ const vendors: ProductGroup = {
 const customers: ProductGroup = {
   key: 'customers',
   label: 'Your customers',
-  sub: 'Your page, QR codes, email',
+  sub: 'Guest pages, QR codes, email',
   icon: QrCode,
   href: '/locations',
-  pitch: 'What people see when they walk in or look you up: your page behind a QR code, your Google review link, surveys, surprise bags, and the emails that bring them back.',
+  pitch: 'What people see when they walk in or look you up: your guest page behind a QR code, your Google review link, surveys, surprise bags, and the emails that bring them back.',
   items: [
-    { name: 'Location page & QR codes', desc: 'Hours, Wi-Fi, menu links, reviews', icon: QrCode, href: '/locations' },
-    { name: 'Surprise bags', desc: 'Sell what is left today from your page', icon: Croissant, href: '/surprise-bags', badge: 'New' },
+    { name: 'Guest pages', desc: 'Hours, Wi-Fi, menu links, reviews, behind a QR code', icon: QrCode, href: '/locations' },
+    { name: 'Surprise bags', desc: 'Sell what is left today from your guest page', icon: Croissant, href: '/surprise-bags', badge: 'New' },
     { name: 'Email marketing', desc: 'Contacts, emails and automations', icon: Mail, href: '/email-marketing', badge: 'New' },
     { name: 'Customer surveys', desc: 'Feedback from a link or a QR code', icon: MessagesSquare, href: '/locations#feedback' },
     { name: 'Health inspections', desc: 'Your NYC grade and history', icon: ClipboardCheck, href: '/locations#inspections' },

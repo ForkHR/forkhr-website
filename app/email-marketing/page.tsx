@@ -16,7 +16,7 @@ const n = (value: number) => value.toLocaleString('en-US')
 const allowanceLine = `${n(MARKETING_ALLOWANCE.free)} emails a month on Free, up to ${n(MARKETING_ALLOWANCE.premium)} on Premium`
 const packsLine = MARKETING_PACKS.map((p) => `${n(p.emails)} for $${p.price}`).join(', ')
 
-const description = `Email marketing in Fork: guests join from your Wi-Fi, your location page or a surprise bag checkout; write emails from blocks or let Sauce draft them; automations that welcome new guests; and what each email brought in. On every plan, ${allowanceLine}.`
+const description = `Email marketing in Fork: guests join from your Wi-Fi, your guest page or a surprise bag checkout; write emails from blocks or let Sauce draft them; automations that welcome new guests; and what each email brought in. On every plan, ${allowanceLine}.`
 
 export const metadata: Metadata = {
   title: 'Email marketing — Fork | Email your regulars from the app you run on',
@@ -33,7 +33,7 @@ const [join, write, inbox, automations, numbers] = EMAIL_MARKETING
 // kind, source, location and tag, sending from your own domain, a Marketing screen in the phone app,
 // connecting to another email tool (a sheet is imported), counting walk-in sales.
 const kinds = [
-  { icon: <Users className="h-4 w-4" />, title: 'Guests', desc: 'People who signed up on your Wi-Fi, your location page or a surprise bag checkout, and anyone you added or imported.' },
+  { icon: <Users className="h-4 w-4" />, title: 'Guests', desc: 'People who signed up on your Wi-Fi, your guest page or a surprise bag checkout, and anyone you added or imported.' },
   { icon: <Store className="h-4 w-4" />, title: 'Wholesale customers', desc: 'The businesses you sell to in Fork, brought in by Sync contacts.' },
   { icon: <ShoppingBag className="h-4 w-4" />, title: 'Storefront customers', desc: 'People who ordered from your online storefront without an account.' },
   { icon: <Truck className="h-4 w-4" />, title: 'Vendors', desc: 'The businesses you buy from, for the news that is for them too.' },
@@ -92,7 +92,7 @@ export default function EmailMarketingPage() {
         crumb={{ label: 'Products', href: '/products', current: 'Email marketing' }}
         plan="free"
         title="Bring your regulars back, by email"
-        lede="Guests join from your Wi-Fi, your location page or a surprise bag order. Write an email from blocks or let Sauce draft it, send it to the people who asked, and see who opened, clicked and ordered after."
+        lede="Guests join from your Wi-Fi, your guest page or a surprise bag order. Write an email from blocks or let Sauce draft it, send it to the people who asked, and see who opened, clicked and ordered after."
         secondaryHref="#join"
         secondaryLabel="Follow one email"
         note={`On every plan: ${allowanceLine}. More from $${MARKETING_PACKS[0].price} for ${n(MARKETING_PACKS[0].emails)}.`}
@@ -108,13 +108,13 @@ export default function EmailMarketingPage() {
         badge="New"
         plan="free"
         title="Guests join while they're in your shop"
-        lede="Ask for an email before showing the Wi-Fi password, put a Get updates box on your location page, or let surprise bag customers tick a box at checkout. Everyone who joins asked to hear from you."
+        lede="Ask for an email before showing the Wi-Fi password, put a Get updates box on your guest page, or let surprise bag customers tick a box at checkout. Everyone who joins asked to hear from you."
         bullets={['Wi-Fi asks for an email first, required or with a Skip', 'Get updates with your own heading and button', 'Each contact says where they joined, down to the code they scanned']}
         preview={<IllustrationFrame illustration={join} />}
         previewTitle={join.title}
         frame="none"
         href="/locations"
-        hrefLabel="About location pages and QR codes"
+        hrefLabel="About guest pages and QR codes"
       />
 
       <FeatureRow
@@ -280,7 +280,7 @@ export default function EmailMarketingPage() {
           <p className="mt-2 text-sm text-warm-500">
             Want customers to find you first?{' '}
             <Link href="/locations" className="font-medium text-forest-600 hover:text-forest-700">
-              See location pages and QR codes
+              See guest pages and QR codes
             </Link>
             .
           </p>

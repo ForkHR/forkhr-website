@@ -1,24 +1,35 @@
 'use client'
 
-import { Link2, Star } from 'lucide-react'
+import { Link2, MapPin, Star } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { IconTile, Pill } from './bits'
 import { useInView, useSequence } from './useSequence'
 
-// Locations → Links in the app: every link is a short address and a QR code of its own, so a scan
-// at the counter is told from a tap on the Instagram bio. The list's columns are the app's (Link,
-// Location, what it Opens: "The link page" or "The Google review form", the 7-day count); a review
-// link wears a filled star, a page link a link mark. Beside it, Main St's link page as the server
+// Locations → Guest pages in the app (Links, then QR codes, until 2026-12-02): a row a location's
+// guest page with the QR codes that open it under it, as the app's list has it since the same day
+// (frontend/src/pages/link/LinksPage.jsx): the page's row says how many codes and its address, and
+// carries their 7-day total; each code is set in under it with a corner, its short address (or
+// "Opens the Google review form" for a review code, which wears a filled star) and its count. Every
+// code has an address of its own, so a scan at the counter is told from a tap on the Instagram bio. Beside
+// it, Main St's guest page as the server
 // draws it: the round mark, the name, the place with "Open today 7 AM – 6 PM", the buttons as pills
 // with the first one in the brand colour, "Made with Fork". A press is counted, never who pressed.
 const BRAND = '#1F6F5C'
 
-const LINKS = [
-  { name: 'Counter stand', where: 'Main St', opens: 'The link page', review: false, from: 77, to: 78 },
-  { name: 'Receipt QR', where: 'Main St', opens: 'The Google review form', review: true, from: 21, to: 21 },
-  { name: 'Window sticker', where: 'Harbor St', opens: 'The link page', review: false, from: 24, to: 24 },
-  { name: 'Instagram bio', where: 'All locations', opens: 'The link page', review: false, from: 39, to: 39 },
+const PAGES = [
+  {
+    name: 'Main St',
+    address: '214 Main St',
+    codes: [
+      { name: 'Counter stand', code: 'k7m2qpx', from: 77, to: 78 },
+      { name: 'Instagram bio', code: 'hb3wd9e', from: 39, to: 39 },
+      { name: 'Receipt QR', code: 'r4vn8tq', review: true, from: 21, to: 21 },
+    ],
+  },
+  { name: 'Harbor St', address: '38 Harbor St', codes: [{ name: 'Window sticker', code: 'p2xs7ta', from: 24, to: 24 }] },
 ]
+// The codes in the order they come on, each with its page (1–4 of the sequence)
+const ORDER = PAGES.flatMap((page) => page.codes.map((code) => code.name))
 
 const BUTTONS = ['Review us on Google', 'Get directions', 'Call us', "We're hiring"]
 
@@ -32,7 +43,7 @@ export default function LinksPreview({ className }: { className?: string }) {
     <div ref={ref} className={cn('relative text-warm-950', className)}>
       <div className="flex items-center justify-between gap-3 border-b border-warm-100 px-4 py-2.5">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="text-[13px] font-semibold">Links</span>
+          <span className="text-[13px] font-semibold">Guest pages</span>
           <Pill>All locations</Pill>
         </div>
         <span className="inline-flex shrink-0 items-center gap-1.5 text-[11px] text-warm-500">
@@ -43,27 +54,48 @@ export default function LinksPreview({ className }: { className?: string }) {
 
       <div className="grid @lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          {LINKS.map((l, i) => {
-            const count = pressed ? l.to : l.from
-            const live = pressed && l.to !== l.from
+          {PAGES.map((page) => {
+            const first = ORDER.indexOf(page.codes[0].name)
+            const total = page.codes.reduce((sum, c) => sum + (pressed ? c.to : c.from), 0)
+            const pageLive = pressed && page.codes.some((c) => c.to !== c.from)
             return (
-              <div key={l.name} data-on={step > i} className="pv-item flex items-center gap-3 border-b border-warm-100 px-4 py-2.5 last:border-b-0">
-                <IconTile tone={live ? 'brand' : 'neutral'} size={28}>
-                  {l.review ? <Star className="fill-current" /> : <Link2 />}
-                </IconTile>
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-[12px] font-semibold">{l.name}</div>
-                  <div className="truncate text-[10.5px] text-warm-500">
-                    {l.where} · {l.opens}
+              <div key={page.name} className="[&:last-child>div:last-child]:border-b-0">
+                <div data-on={step > first} className="pv-item flex items-center gap-3 border-b border-warm-100 px-4 py-2.5">
+                  <IconTile tone="neutral" size={28}>
+                    <MapPin />
+                  </IconTile>
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-[12.5px] font-semibold">{page.name}</div>
+                    <div className="truncate text-[10.5px] text-warm-500">
+                      {page.codes.length} QR code{page.codes.length === 1 ? '' : 's'} · {page.address}
+                    </div>
                   </div>
+                  <span className={cn('pv-swap shrink-0 text-[13px] font-semibold tabular-nums', pageLive ? 'text-forest-600' : 'text-warm-950')}>{total}</span>
                 </div>
-                <span className={cn('pv-swap shrink-0 text-[12.5px] font-semibold tabular-nums', live ? 'text-forest-600' : 'text-warm-950')}>{count}</span>
+                {page.codes.map((c) => {
+                  const i = ORDER.indexOf(c.name)
+                  const count = pressed ? c.to : c.from
+                  const live = pressed && c.to !== c.from
+                  return (
+                    <div key={c.name} data-on={step > i} className="pv-item flex items-center gap-2.5 border-b border-warm-100 py-2 pl-6 pr-4">
+                      <span aria-hidden="true" className="-mt-3 h-4 w-2.5 shrink-0 rounded-bl-md border-b border-l border-warm-200" />
+                      <IconTile tone={live ? 'brand' : 'neutral'} size={24}>
+                        {c.review ? <Star className="fill-current" /> : <Link2 />}
+                      </IconTile>
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-[11.5px] font-medium">{c.name}</div>
+                        <div className="truncate text-[10px] text-warm-500">{c.review ? 'Opens the Google review form' : `app.forkhr.com/l/${c.code}`}</div>
+                      </div>
+                      <span className={cn('pv-swap shrink-0 text-[12px] tabular-nums', live ? 'font-semibold text-forest-600' : 'text-warm-700')}>{count}</span>
+                    </div>
+                  )
+                })}
               </div>
             )
           })}
         </div>
 
-        {/* Main St's link page, as a visitor sees it */}
+        {/* Main St's guest page, as a visitor sees it */}
         <div className="hidden border-l border-warm-100 bg-[#f6f6f7] px-4 pb-4 pt-3.5 @lg:block">
           <div data-on={step >= 5} className="pv-slide-r flex flex-col items-center">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-semibold text-white" style={{ background: BRAND }}>

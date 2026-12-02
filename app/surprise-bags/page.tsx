@@ -46,7 +46,7 @@ const rules = [
 ]
 
 const promises = [
-  { icon: <Store className="h-4 w-4" />, title: 'Your page, your customers', desc: 'Fork lists your bags nowhere else. People reach them from your QR codes, your link page and your own posts.' },
+  { icon: <Store className="h-4 w-4" />, title: 'Your page, your customers', desc: 'Fork lists your bags nowhere else. People reach them from your QR codes, your guest page and your own posts.' },
   { icon: <Timer className="h-4 w-4" />, title: 'Held while they pay', desc: 'Bags in a checkout are held for 15 minutes, so the last one is never sold twice, and go back on sale if it is not paid.' },
   { icon: <Ban className="h-4 w-4" />, title: 'No account, no app', desc: 'Customers pay with a card, Apple Pay or Google Pay in their phone’s browser. The code and their order’s page come by email.' },
   { icon: <EyeOff className="h-4 w-4" />, title: 'Only what the order needs', desc: 'A name, an email and an optional phone, cleared from the order after two years.' },
@@ -55,7 +55,7 @@ const promises = [
 const steps = [
   { n: '1', title: 'Connect Stripe', desc: 'The owner connects the company’s own Stripe account from the settings. It is the same account your invoices are paid into.' },
   { n: '2', title: 'Make a bag', desc: 'What usually goes in, the price, the shops and how many a day, the days and the pickup window.' },
-  { n: '3', title: 'Share your page', desc: 'Each shop’s link page can carry a Get a surprise bag button. Put the link in your bio, or on a sign in the window.' },
+  { n: '3', title: 'Share your page', desc: 'Each shop’s guest page can carry a Get a surprise bag button. Put the link in your bio, or on a sign in the window.' },
 ]
 
 const fees = [
@@ -67,7 +67,7 @@ const fees = [
 const faqs = [
   { q: 'What does it cost?', a: 'Nothing to set up, on every plan. On each order Fork keeps 5% of the bags and the customer pays a $1.49 service fee; Stripe charges your account its processing fee. Two bags at $6.00 come to $13.49 for the customer and $11.40 for you, before Stripe’s fee.' },
   { q: 'Do customers need an app or an account?', a: 'No. Your page opens in any phone’s browser. They pay by card, Apple Pay or Google Pay, and get their code and a link to their order by email.' },
-  { q: 'Will Fork list our bags on a marketplace?', a: 'No. There is no Fork app for customers and no list of shops. Your bags are on your own page, which people reach from your QR codes, your link page and your posts.' },
+  { q: 'Will Fork list our bags on a marketplace?', a: 'No. There is no Fork app for customers and no list of shops. Your bags are on your own page, which people reach from your QR codes, your guest page and your posts.' },
   { q: 'Who gets the orders?', a: 'The people on shift at that shop whose job handles surprise bag orders, as a push and in the Fork app. With nobody on shift, the shop’s manager, then the owners. A reminder to pack comes half an hour before pickup.' },
   { q: 'What if we sell out or close early?', a: 'Change today’s count with a tap, mark a bag Sold out for today, or pause the shop for the rest of the day. An order you cannot fill is cancelled and refunded in full, with the reason the customer reads.' },
   { q: 'Can customers cancel?', a: 'Until two hours before the pickup window starts, or the time you set for the bag. They are refunded in full and the bags go back on sale.' },
@@ -121,13 +121,13 @@ export default function SurpriseBagsPage() {
         flip
         plan="free"
         title="Your own page, in your colours"
-        lede="Every bag on one page with what usually goes in, the diet, the price and what it is worth. People find it from a sign in the window, your link page or your bio."
+        lede="Every bag on one page with what usually goes in, the diet, the price and what it is worth. People find it from a sign in the window, your guest page or your bio."
         bullets={['Only 3 left, said while there are only 3', 'Which shop, when there is more than one', 'Light or dark, as the phone is set']}
         preview={<IllustrationFrame illustration={page} />}
         previewTitle={page.title}
         frame="none"
         href="/locations"
-        hrefLabel="About link pages and QR codes"
+        hrefLabel="About guest pages and QR codes"
       />
 
       <FeatureRow

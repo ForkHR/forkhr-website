@@ -1,5 +1,5 @@
 // Marketing: Sam Ortiz scans the window table's code at Juniper Coffee's Main St, gives an email for the
-// Wi-Fi password and lands in Contacts. The phone draws the location page's Wi-Fi sheet as the API draws
+// Wi-Fi password and lands in Contacts. The phone draws the guest page's Wi-Fi sheet as the API draws
 // it when the piece asks for an email first (backend/utils/linkPageHtml.js: the sheet titled with the
 // piece's label, "Enter your email to see the password for {network}.", the box with "Show password",
 // "{business} will email you news and offers. Unsubscribe any time.", "Skip and show the password" while
