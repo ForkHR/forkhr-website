@@ -367,13 +367,14 @@ export const APP_BLOCKER_NOTICE: Illustration = {
 
 /**
  * The Email marketing page's drawings: Juniper Coffee's holiday hours email, from the guest who joins to
- * what it brought in. The same cast as /surprise-bags (Sam Ortiz, who reserved two pastry bags and ticked
- * the checkout's box, gets the email and orders two more), on Premium (3,000 emails a month), 1,086
+ * who opened and clicked it. The same cast as /surprise-bags (Sam Ortiz, who reserved two pastry bags and ticked
+ * the checkout's box, gets the email and opens the holiday menu), on Premium (3,000 emails a month), 1,086
  * subscribed guests. Labels are the app's (docs/marketing-api.md, backend/utils/marketingRules.js,
  * linkPageHtml.js, marketingEmailHtml.js, frontend/src/pages/marketing): the Wi-Fi sheet's "Enter your
  * email to see the password for …", Contacts' kinds and sources, the builder's blocks and "Sauce's
  * draft. It isn't in your email until you use it.", the foot every email carries, the Unsubscribe page,
- * the six automations' names and lines, and one email's six figures and Summary column.
+ * the six automations' names and lines, and one email's five figures and Summary column ("Orders after" was
+ * taken out of the app on 2026-12-03, so it is not drawn or claimed).
  */
 export const EMAIL_MARKETING: Illustration[] = [
   {
@@ -407,8 +408,8 @@ export const EMAIL_MARKETING: Illustration[] = [
   {
     src: '/illustrations/marketing-numbers.webp',
     ...size,
-    alt: "Illustration of the Holiday hours email's numbers: sent Tue, Dec 15 at 9:00 AM to 1,086 guests, 1,071 delivered, 48% opened (about), 9.6% clicked, 12 orders after for $114, 3 unsubscribed, 15 bounced; a row per person with where they joined, when they opened, the link they clicked and what they ordered after; and a Summary of opens and clicks over the first 48 hours, the links clicked and who clicked by where they joined",
-    title: 'What each email brought in',
-    text: 'Who opened, which link they pressed, and the orders made through Fork in the week after.',
+    alt: "Illustration of the Holiday hours email's numbers: sent Tue, Dec 15 at 9:00 AM to 1,086 guests, 1,071 delivered, 48% opened (about), 9.6% clicked, 3 unsubscribed, 15 bounced; a row per person with where they joined, when they opened and the link they clicked; and a Summary of opens and clicks over the first 48 hours, the links clicked and who clicked by where they joined",
+    title: 'What each email did',
+    text: 'Who opened it, which link each person pressed, and where the people who clicked joined from.',
   },
 ]

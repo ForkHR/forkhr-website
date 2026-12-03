@@ -16,7 +16,7 @@ const n = (value: number) => value.toLocaleString('en-US')
 const allowanceLine = `${n(MARKETING_ALLOWANCE.free)} emails a month on Free, up to ${n(MARKETING_ALLOWANCE.premium)} on Premium`
 const packsLine = MARKETING_PACKS.map((p) => `${n(p.emails)} for $${p.price}`).join(', ')
 
-const description = `Email marketing in Fork: guests join from your Wi-Fi, your guest page or a surprise bag checkout; write emails from blocks or let Sauce draft them; automations that welcome new guests; and what each email brought in. On every plan, ${allowanceLine}.`
+const description = `Email marketing in Fork: guests join from your Wi-Fi, your guest page or a surprise bag checkout; write emails from blocks or let Sauce draft them; automations that welcome new guests; and who opened and clicked each email. On every plan, ${allowanceLine}.`
 
 export const metadata: Metadata = {
   title: 'Email marketing — Fork | Email your regulars from the app you run on',
@@ -31,7 +31,8 @@ const [join, write, inbox, automations, numbers] = EMAIL_MARKETING
 // Marketing in the app (the app repo's docs/marketing-api.md and backend/assets/knowledgeBase/marketing.js
 // are what this page may claim). Not claimed, because it is not built: SMS, A/B tests, segments beyond
 // kind, source, location and tag, sending from your own domain, a Marketing screen in the phone app,
-// connecting to another email tool (a sheet is imported), counting walk-in sales.
+// connecting to another email tool (a sheet is imported), counting what people ordered after an email
+// ("Orders after" was taken out of the app on 2026-12-03).
 const kinds = [
   { icon: <Users className="h-4 w-4" />, title: 'Guests', desc: 'People who signed up on your Wi-Fi, your guest page or a surprise bag checkout, and anyone you added or imported.' },
   { icon: <Store className="h-4 w-4" />, title: 'Wholesale customers', desc: 'The businesses you sell to in Fork, brought in by Sync contacts.' },
@@ -64,10 +65,6 @@ const faqs = [
   },
   { q: 'Will syncing my customers email them?', a: 'No. Sync contacts adds them to your contacts and sends nothing. They get an email when you send one, or when an automation you switched on writes to them. The first sync welcomes nobody.' },
   { q: 'Do order and invoice emails count?', a: 'No. Order, invoice and receipt emails are not marketing: they use none of your emails and still reach someone who unsubscribed from your news.' },
-  {
-    q: 'What does Orders after count?',
-    a: 'Orders made through Fork in the 7 days after an email by the people it reached: a surprise bag paid with the address it went to, or an order from a customer you synced. A walk-in paying at the counter is not in it. It says what happened after, not why.',
-  },
   { q: 'Can Sauce write and send emails for me?', a: 'Sauce, the AI assistant, writes a draft on Premium from a line or two about what the email is for, using your business’s name, addresses and hours and nothing it was not told. Sending is always a person’s own button.' },
   { q: 'Is there a Marketing screen in the phone app?', a: 'No. Contacts, emails, automations and their numbers are on the web, at app.forkhr.com.' },
   { q: 'Can I send text messages?', a: 'Not yet. Marketing sends email only.' },
@@ -92,7 +89,7 @@ export default function EmailMarketingPage() {
         crumb={{ label: 'Products', href: '/products', current: 'Email marketing' }}
         plan="free"
         title="Bring your regulars back, by email"
-        lede="Guests join from your Wi-Fi, your guest page or a surprise bag order. Write an email from blocks or let Sauce draft it, send it to the people who asked, and see who opened, clicked and ordered after."
+        lede="Guests join from your Wi-Fi, your guest page or a surprise bag order. Write an email from blocks or let Sauce draft it, send it to the people who asked, and see who opened and clicked."
         secondaryHref="#join"
         secondaryLabel="Follow one email"
         note={`On every plan: ${allowanceLine}. More from $${MARKETING_PACKS[0].price} for ${n(MARKETING_PACKS[0].emails)}.`}
@@ -161,8 +158,8 @@ export default function EmailMarketingPage() {
       <FeatureRow
         id="numbers"
         plan="free"
-        title="See what each email brought in"
-        lede="Delivered, opened, clicked and the orders made through Fork in the week after, beside every person it went to and what they did."
+        title="See what each email did"
+        lede="Delivered, opened, clicked and unsubscribed, beside every person it went to and what they did."
         bullets={['Which link each person pressed', 'Who clicked, by where they joined', 'Opens marked “about”, because mail apps don’t report them reliably']}
         preview={<IllustrationFrame illustration={numbers} />}
         previewTitle={numbers.title}

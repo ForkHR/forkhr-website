@@ -139,7 +139,7 @@ export default function MarketingPreview({ className }: { className?: string }) 
               <Figure value="1,071" label="Delivered" on={step >= 7} />
               <Figure value="48%" label="Opened (about)" on={step >= 8} bar={48} tone="bg-forest-500" />
               <Figure value="9.6%" label="Clicked" on={step >= 8} bar={19} tone="bg-ok-500" />
-              <Figure value="12 · $114" label="Orders after" on={step >= 9} />
+              <Figure value="3" label="Unsubscribed" on={step >= 9} />
             </div>
             <div data-on={step >= 8} className="pv-item mt-2">
               <div className="text-[9.5px] font-semibold text-warm-600">First 48 hours</div>

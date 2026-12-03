@@ -1,30 +1,27 @@
 // Marketing: one email's numbers, the holiday hours email a day after it left. The page is the app's
 // (frontend/src/pages/marketing/EmailReport.jsx, EmailSummary.jsx; the Docs' "A marketing email's
 // numbers"): under the title when it left, who it went to and how many ("Tue, Dec 15 at 9:00 AM ·
-// Guests · 1,086 people"), six figures (Delivered, Opened (about), Clicked, Orders after, Unsubscribed,
-// Bounced), View email · Use again · Export, the tabs All · Clicked · Opened · Not opened · Bounced, a
-// row a person with Joined from, Opened, Clicked (the link they pressed) and Ordered after; the Summary
-// column: First 48 hours (opens and clicks), What they clicked (a bar a link) and Who clicked, by
-// where they joined. Orders after counts orders made through Fork in the 7 days after (here surprise
-// bags paid with the same address: Sam's two pastry bags are the $13.49 of the surprise bags story).
-// Amounts show to an owner or a job that sees sales.
+// Guests · 1,086 people"), five figures (Delivered, Opened (about), Clicked, Unsubscribed, Bounced),
+// View email · Use again · Export, the tabs All · Clicked · Opened · Not opened · Bounced, a row a person
+// with Joined from, Opened and Clicked (the link they pressed); the Summary column: First 48 hours (opens
+// and clicks), What they clicked (a bar a link) and Who clicked, by where they joined. "Orders after" was
+// taken out of the app on 2026-12-03 (the owner: "maybe remove it for now"), so it is not drawn.
 const { page } = require('../kit.cjs')
 
 const FIGS = [
   ['1,071', 'Delivered'],
   ['48%', 'Opened (about)'],
   ['9.6%', 'Clicked'],
-  ['12 · $114', 'Orders after'],
   ['3', 'Unsubscribed'],
   ['15', 'Bounced'],
 ]
 
 const PEOPLE = [
-  { n: 'Sam Ortiz', tone: 'blue', from: 'Surprise bag checkout', opened: '9:14 AM', clicked: 'See the holiday menu', orders: '1 · $13.49' },
-  { n: 'Priya Nair', tone: 'violet', from: 'Get updates', opened: '9:02 AM', clicked: 'Get directions', orders: '–' },
-  { n: 'Leah Park', tone: 'amber', from: 'Surprise bag checkout', opened: '11:40 AM', clicked: 'See the holiday menu', orders: '1 · $7.49' },
-  { n: 'Omar Khalil', tone: 'green', from: 'Wi-Fi', opened: '12:05 PM', clicked: '–', orders: '–' },
-  { n: 'Dana Ruiz', tone: 'red', from: 'Wi-Fi', opened: '–', clicked: '–', orders: '–' },
+  { n: 'Sam Ortiz', tone: 'blue', from: 'Surprise bag checkout', opened: '9:14 AM', clicked: 'See the holiday menu' },
+  { n: 'Priya Nair', tone: 'violet', from: 'Get updates', opened: '9:02 AM', clicked: 'Get directions' },
+  { n: 'Leah Park', tone: 'amber', from: 'Surprise bag checkout', opened: '11:40 AM', clicked: 'See the holiday menu' },
+  { n: 'Omar Khalil', tone: 'green', from: 'Wi-Fi', opened: '12:05 PM', clicked: '–' },
+  { n: 'Dana Ruiz', tone: 'red', from: 'Wi-Fi', opened: '–', clicked: '–' },
 ]
 
 const initials = (name) => name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase()
@@ -90,7 +87,7 @@ const body = `
   </div>
   <div class="figs">${FIGS.map(([v, l]) => `<div class="fig"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
   <div class="tabs"><span class="on">All</span><span>Clicked</span><span>Opened</span><span>Not opened</span><span>Bounced</span></div>
-  <div class="thead"><span>Contact</span><span>Joined from</span><span>Opened</span><span>Clicked</span><span class="r">Ordered after</span></div>
+  <div class="thead"><span>Contact</span><span>Joined from</span><span>Opened</span><span>Clicked</span></div>
   ${PEOPLE.map(
     (p) => `
   <div class="p-row">
@@ -98,7 +95,6 @@ const body = `
     <span class="dim">${p.from}</span>
     <span>${p.opened}</span>
     <span class="${p.clicked === '–' ? 'dim' : 'link'}">${p.clicked}</span>
-    <span class="r ${p.orders === '–' ? 'dim' : 'strong'}">${p.orders}</span>
   </div>`,
   ).join('')}
 </div>
@@ -122,7 +118,7 @@ const css = `
 .r-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
 .r-acts { display:flex; gap:8px; }
 .r-acts span { height:40px; padding:0 16px; border-radius:99px; border:1.5px solid var(--warm-200); display:inline-flex; align-items:center; font-size:15.5px; font-weight:600; }
-.figs { margin-top:20px; display:grid; grid-template-columns:repeat(6, 1fr); border:1.5px solid var(--hair); border-radius:18px; }
+.figs { margin-top:20px; display:grid; grid-template-columns:repeat(5, 1fr); border:1.5px solid var(--hair); border-radius:18px; }
 .fig { padding:14px 14px 12px; border-left:1.5px solid var(--hair); }
 .fig:first-child { border-left:0; }
 .fig b { display:block; font-size:24px; font-weight:680; letter-spacing:-0.01em; white-space:nowrap; }
@@ -130,7 +126,7 @@ const css = `
 .tabs { margin-top:18px; display:flex; gap:6px; }
 .tabs span { height:34px; padding:0 13px; border-radius:99px; display:inline-flex; align-items:center; font-size:15px; font-weight:580; color:#59554F; border:1.5px solid var(--warm-200); }
 .tabs span.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-.thead, .p-row { display:grid; grid-template-columns:1.15fr 1.45fr 0.75fr 1.35fr 0.9fr; gap:12px; align-items:center; }
+.thead, .p-row { display:grid; grid-template-columns:1.3fr 1.55fr 0.85fr 1.5fr; gap:12px; align-items:center; }
 .thead { margin-top:14px; padding-bottom:8px; border-bottom:1.5px solid var(--hair); font-size:14px; font-weight:600; color:var(--faint); }
 .p-row { padding:11px 0; border-bottom:1.5px solid var(--hair); font-size:16px; color:var(--ink-2); }
 .p-row:last-child { border-bottom:0; }
