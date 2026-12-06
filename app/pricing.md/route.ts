@@ -1,7 +1,7 @@
 // GET /pricing.md — the pricing page as plain Markdown for AI agents and scripts.
 // Built from the same data as /pricing (lib/catalog.ts, lib/pricing-faq.ts, lib/site.ts),
 // so the two can never disagree. Prerendered at build time.
-import { FEATURE_GROUPS, TIERS, tierIncludes } from '@/lib/catalog'
+import { FEATURE_GROUPS, MARKETING_ALLOWANCE, MARKETING_PACKS, TIERS, tierIncludes } from '@/lib/catalog'
 import { PRICING_FAQS, feePct } from '@/lib/pricing-faq'
 import { APP_STORE_URL, GOOGLE_PLAY_URL, GUARANTEE_DAYS, REFERRAL_REWARD_MONTHS, REGISTER_URL, SUPPORT_EMAIL } from '@/lib/site'
 
@@ -26,7 +26,9 @@ const build = () => {
 
   const features = table(
     ['Category', 'Feature', ...TIERS.map((t) => t.name)],
-    FEATURE_GROUPS.flatMap((g) => g.features.map((f) => [g.label, f.note ? `${f.label} (${f.note})` : f.label, ...TIERS.map((t) => (tierIncludes(t.key, f) ? 'Yes' : 'No'))])),
+    FEATURE_GROUPS.flatMap((g) =>
+      g.features.map((f) => [g.label, f.note ? `${f.label} (${f.note})` : f.label, ...TIERS.map((t) => (f.values ? f.values[t.key] : tierIncludes(t.key, f) ? 'Yes' : 'No'))]),
+    ),
   )
 
   const faq = PRICING_FAQS.map((f) => `### ${f.q}\n\n${f.a}`).join('\n\n')
@@ -70,6 +72,14 @@ Reports unlock one by one: labor and purchasing reports on Essential, attendance
 - Invoices settled outside Fork carry no fee.
 - Customers do not need a Fork account to pay: they use the emailed link or the QR code on the PDF invoice.
 - Surprise bags (on every plan) carry their own fee: Fork keeps 5% of the bags, the customer pays a $1.49 service fee per order, and Stripe charges the shop its processing fee. A refund returns Fork's fee too.
+
+## Marketing emails
+
+- Email marketing (contacts, emails, automations) is on every plan. One marketing email to one person uses one email.
+- Emails included each month, for the whole company however many locations it has: ${TIERS.map((t) => `${t.name} ${MARKETING_ALLOWANCE[t.key].toLocaleString('en-US')}`).join(', ')}. Not carried over to the next month.
+- More in prepaid packs bought by an owner: ${MARKETING_PACKS.map((p) => `${p.emails.toLocaleString('en-US')} for $${p.price}`).join(', ')}. Bought emails never expire and are used after the month's own.
+- Optional top-up: the chosen pack is bought again when fewer than 200 emails are left, up to a monthly spending limit the owner sets ($60 to start with).
+- A test sent to yourself, an email that could not be sent, and order, invoice and receipt emails use none.
 
 ## FAQ
 

@@ -1,4 +1,4 @@
-// Locations → Links: a QR stand on the Main St counter opens Juniper Coffee's link page.
+// Locations → Guest pages: a QR stand on the Main St counter opens Juniper Coffee's guest page.
 // The phone draws the public page as the API draws it (backend/utils/linkPageHtml.js): a round
 // mark in the brand colour, the company name, the tagline, the location's name over its address
 // with the hours pill ("Open today 7 AM – 6 PM", linkRules.hoursToday), then the buttons as pills,

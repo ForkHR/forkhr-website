@@ -152,7 +152,9 @@ export default function PricingPage() {
                         </td>
                         {TIERS.map((t) => (
                           <td key={t.key} className="px-2 py-3 text-center">
-                            {tierIncludes(t.key, f) ? (
+                            {f.values ? (
+                              <span className="text-[14px] font-semibold tabular-nums text-warm-950">{f.values[t.key]}</span>
+                            ) : tierIncludes(t.key, f) ? (
                               <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-forest-50 text-forest-600">
                                 <Check className="h-3 w-3" strokeWidth={3} />
                               </span>

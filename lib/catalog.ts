@@ -5,6 +5,16 @@ export type TierKey = 'free' | 'essential' | 'pro' | 'premium'
 
 export const TIER_RANK: Record<TierKey, number> = { free: 0, essential: 1, pro: 2, premium: 3 }
 
+/**
+ * Marketing's emails (backend/utils/marketingCredits.js in the app repo): what comes with each plan every
+ * month, for the whole company however many locations it has, and the packs an owner buys on top. One
+ * email to one person uses one; bought emails never expire.
+ */
+export const MARKETING_ALLOWANCE: Record<TierKey, number> = { free: 100, essential: 500, pro: 1500, premium: 3000 }
+
+/** A plan's line for its emails, as the app's plan list says it (config/entitlements.js): the company's, not per location. */
+const marketingEmails = (tier: TierKey) => `${MARKETING_ALLOWANCE[tier].toLocaleString('en-US')} marketing emails a month, company-wide`
+
 export type Tier = {
   key: TierKey
   name: string
@@ -34,7 +44,8 @@ export const TIERS: Tier[] = [
       'Vendor & customer chat, with email bridge',
       'Delivery routes with proof of delivery',
       'Unlimited catalog items & locations',
-      'Link page & QR codes for every location',
+      'Guest page & QR codes for every location',
+      marketingEmails('free'),
     ],
     cta: 'Start for free',
   },
@@ -57,6 +68,7 @@ export const TIERS: Tier[] = [
       'Labor reports & Square sales sync',
       'NYC health inspection results',
       'Unlimited employees, roles & permissions',
+      marketingEmails('essential'),
     ],
     cta: 'Start with Essential',
   },
@@ -78,6 +90,7 @@ export const TIERS: Tier[] = [
       'Learn tab for the whole team',
       'Recognitions & badges',
       'Surveys for your team and your customers',
+      marketingEmails('pro'),
     ],
     popular: true,
     cta: 'Start with Pro',
@@ -102,6 +115,7 @@ export const TIERS: Tier[] = [
       'Reminders with alarms and questions',
       'App blocker for shifts',
       'Sauce, the AI assistant',
+      marketingEmails('premium'),
       'Advanced reports',
       'Priority support',
     ],
@@ -114,6 +128,8 @@ export type Feature = {
   label: string
   minTier: TierKey
   note?: string
+  /** What the row says in each plan's column instead of a tick, e.g. how many emails come with it. */
+  values?: Record<TierKey, string>
 }
 
 export type FeatureGroup = {
@@ -200,15 +216,31 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    label: 'Locations',
+    label: 'Customers',
     features: [
-      { key: 'links', label: 'A link page for each location', minTier: 'free', note: 'Review, directions, call, Wi-Fi, hiring and your own buttons' },
-      { key: 'link-codes', label: 'Links & QR codes, with scans and presses counted', minTier: 'free' },
-      { key: 'review-links', label: 'Links that open your Google review form', minTier: 'free' },
+      { key: 'marketing', label: 'Email marketing: contacts, emails and automations', minTier: 'free', note: 'Guests join from your Wi-Fi, your guest page or a surprise bag checkout' },
+      {
+        key: 'marketing-emails',
+        label: 'Marketing emails each month, for the whole company',
+        minTier: 'free',
+        values: { free: '100', essential: '500', pro: '1,500', premium: '3,000' },
+        note: 'More in packs from $5 for 1,000. Order and invoice emails never count',
+      },
+      { key: 'marketing-sauce', label: 'Marketing emails drafted by Sauce', minTier: 'premium' },
+      { key: 'links', label: 'Guest pages: a page for each location', minTier: 'free', note: 'Review, directions, call, Wi-Fi, hiring and your own buttons' },
+      { key: 'link-codes', label: 'QR codes, with scans and presses counted', minTier: 'free' },
+      { key: 'review-links', label: 'QR codes that open your Google review form', minTier: 'free' },
       { key: 'public-surveys', label: 'Customer surveys by link, with low-rating alerts', minTier: 'pro' },
       { key: 'healthInspections', label: 'Health inspection results', minTier: 'essential', note: 'New York City only for now' },
     ],
   },
+]
+
+
+export const MARKETING_PACKS = [
+  { emails: 1000, price: 5 },
+  { emails: 5000, price: 20 },
+  { emails: 20000, price: 60 },
 ]
 
 export const tierIncludes = (tier: TierKey, feature: Feature) => TIER_RANK[tier] >= TIER_RANK[feature.minTier]

@@ -211,11 +211,11 @@ export const SERVICE_VISIT: Illustration = {
 
 /**
  * The Locations page's drawings: Juniper Coffee (Main St and Harbor St, Brooklyn) from the outside.
- * Labels are the app's: the link page as the server draws it (backend/utils/linkPageHtml.js: the
+ * Labels are the app's: the guest page as the server draws it (backend/utils/linkPageHtml.js: the
  * round mark, the place with "Open today 7 AM – 6 PM", the pill buttons "Review us on Google",
  * "Get directions", "Call us", "We're hiring", the Wi-Fi card, "Made with Fork"), a link's sheet
- * ("Share it", "Last 30 days": opens, by QR code, by the link, "Buttons pressed"), the Links list
- * (Opens: "The link page" / "The Google review form"), the public survey ("Which shop did you
+ * ("Share it", "Last 30 days": opens, by QR code, by the link, "Buttons pressed"), the Guest pages list
+ * (Opens: "The guest page" / "The Google review form"), the public survey ("Which shop did you
  * visit?", 0 to 10, the "Low rating" notification to the author and the shop's manager) and the
  * health inspection notice ("New health inspection at Main St"). Fork never reads the reviews
  * themselves and never asks only happy customers: everyone gets the same link.
@@ -224,16 +224,16 @@ export const LOCATIONS: Illustration[] = [
   {
     src: '/illustrations/locations-counter.webp',
     ...size,
-    alt: "Illustration of a café counter with a QR stand reading Scan for Wi-Fi, reviews & more, beside a phone showing Juniper Coffee's Main St link page with Review us on Google, Get directions, Call us, We're hiring and the Wi-Fi network and password",
+    alt: "Illustration of a café counter with a QR stand reading Scan for Wi-Fi, reviews & more, beside a phone showing Juniper Coffee's Main St guest page with Review us on Google, Get directions, Call us, We're hiring and the Wi-Fi network and password",
     title: 'A QR code on the counter',
-    text: "The code opens the shop's own page: review, directions, call, Wi-Fi and hiring, filled in from the location.",
+    text: "The code opens the shop's own guest page: review, directions, call, Wi-Fi and hiring, filled in from the location.",
   },
   {
     src: '/illustrations/locations-review.webp',
     ...size,
-    alt: "Illustration of a café table with a flat white, a croissant and a receipt printed with a QR code and How was your visit? Leave us a review, beside the sheet for the Receipt QR link that opens the Google review form, with 88 opens in the last 30 days",
+    alt: "Illustration of a café table with a flat white, a croissant and a receipt printed with a QR code and How was your visit? Leave us a review, beside the sheet for the Receipt QR code that opens the Google review form, with 88 opens in the last 30 days",
     title: 'Straight to your Google review form',
-    text: "A link can skip the page and open the shop's Google review form. Print it on a receipt or a table card; everyone gets the same link.",
+    text: "A code can skip the guest page and open the shop's Google review form. Print it on a receipt or a table card; everyone gets the same link.",
   },
   {
     src: '/illustrations/locations-survey.webp',
@@ -245,9 +245,9 @@ export const LOCATIONS: Illustration[] = [
   {
     src: '/illustrations/locations-links.webp',
     ...size,
-    alt: "Illustration of Juniper Coffee's Links list, four links with their location, what each opens and its opens in the last 30 days, beside the Counter stand link's 312 opens and the buttons people pressed",
+    alt: "Illustration of Juniper Coffee's Guest pages list, the guest pages of Main St and Harbor St with their QR codes under them and each one's opens in the last 30 days, beside the Counter stand code's 312 opens and the buttons people pressed",
     title: 'Every code, counted',
-    text: 'Each link knows whether it was scanned or clicked, and the page counts which buttons people press. Nothing is kept about who.',
+    text: 'Each code knows whether it was scanned or clicked, and the guest page counts which buttons people press. Nothing is kept about who.',
   },
   {
     src: '/illustrations/locations-inspection.webp',
@@ -364,3 +364,52 @@ export const APP_BLOCKER_NOTICE: Illustration = {
   title: 'Agreed to on their own phone',
   text: 'Before it turns on, each person reads what is blocked, when, and what you can see, and agrees on their own phone. The date is kept.',
 }
+
+/**
+ * The Email marketing page's drawings: Juniper Coffee's holiday hours email, from the guest who joins to
+ * who opened and clicked it. The same cast as /surprise-bags (Sam Ortiz, who reserved two pastry bags and ticked
+ * the checkout's box, gets the email and opens the holiday menu), on Premium (3,000 emails a month), 1,086
+ * subscribed guests. Labels are the app's (docs/marketing-api.md, backend/utils/marketingRules.js,
+ * linkPageHtml.js, marketingEmailHtml.js, frontend/src/pages/marketing): the Wi-Fi sheet's "Enter your
+ * email to see the password for …", Contacts' kinds and sources, the builder's blocks and "Sauce's
+ * draft. It isn't in your email until you use it.", the foot every email carries, the Unsubscribe page,
+ * the six automations' names and lines, and one email's five figures and Summary column ("Orders after" was
+ * taken out of the app on 2026-12-03, so it is not drawn or claimed).
+ */
+export const EMAIL_MARKETING: Illustration[] = [
+  {
+    src: '/illustrations/marketing-join.webp',
+    ...size,
+    alt: "Illustration of a window seat at Juniper Coffee with a Free Wi-Fi table tent and its QR code, a phone showing the guest page's Wi-Fi sheet, Enter your email to see the password for Juniper Guest, with an email typed in, Show password and Skip and show the password, beside Marketing's Contacts: 1,086 subscribed, Sam Ortiz just joined as a guest from Wi-Fi at the window table, then guests from Get updates and a surprise bag checkout and a wholesale customer",
+    title: 'Guests join from your Wi-Fi',
+    text: 'Ask for an email before the Wi-Fi password, put a Get updates box on your guest page, or tick a box at the surprise bag checkout.',
+  },
+  {
+    src: '/illustrations/marketing-write.webp',
+    ...size,
+    alt: "Illustration of the email builder for Holiday hours: Add a block with Heading, Text, Image, Button, Offer, Hours and address, Social links and Divider; Sauce's draft bar with Discard and Use this draft; the email with a holiday loaf picture, Holiday hours at Juniper, Hi First name, the Main St hours for Dec 24, 7 AM to 2 PM, and a See the holiday menu button; beside it the ask to Sauce and Who gets it, Guests 1,086, uses 1,086 emails of 3,000",
+    title: 'Built from blocks, or drafted by Sauce',
+    text: 'Pick blocks and fill them in, or tell Sauce what the email is about. Its draft stays out of your email until you use it.',
+  },
+  {
+    src: '/illustrations/marketing-inbox.webp',
+    ...size,
+    alt: "Illustration of a kitchen window at sunrise and a phone showing the Holiday hours email from Juniper Coffee with the mail app's Unsubscribe beside the sender, and the foot with the café's address, why the person gets it and Unsubscribe; beside it the page that link opens, Unsubscribe from Juniper Coffee's emails, saying emails about an order still arrive",
+    title: 'In their inbox, under your name',
+    text: 'Every email carries your address, why the person gets it and an Unsubscribe link, and their choice stands.',
+  },
+  {
+    src: '/illustrations/marketing-automations.webp',
+    ...size,
+    alt: "Illustration of the Main St counter at 7 AM with a full pastry case and a clock at seven, as today's surprise bags go on sale, beside the Automations list: Welcome a guest, A week later, Surprise bags are up, Welcome a wholesale customer, Haven't ordered in a while and Thanks after a first storefront order, each with who it goes to, how many it sent and an On switch; 386 sent in the last 30 days, 4 on",
+    title: 'Automations that write by themselves',
+    text: 'Welcome a new guest, write a week later, tell the people who asked when today’s bags are up. Each is your own email, off until you switch it on.',
+  },
+  {
+    src: '/illustrations/marketing-numbers.webp',
+    ...size,
+    alt: "Illustration of the Holiday hours email's numbers: sent Tue, Dec 15 at 9:00 AM to 1,086 guests, 1,071 delivered, 48% opened (about), 9.6% clicked, 3 unsubscribed, 15 bounced; a row per person with where they joined, when they opened and the link they clicked; and a Summary of opens and clicks over the first 48 hours, the links clicked and who clicked by where they joined",
+    title: 'What each email did',
+    text: 'Who opened it, which link each person pressed, and where the people who clicked joined from.',
+  },
+]

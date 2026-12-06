@@ -1,8 +1,10 @@
-// Locations → Links: the list of Juniper Coffee's links and what one of them was pressed for.
-// The list is the web's (frontend/src/pages/link/LinksPage.jsx): "New link", rows with a tile (a
-// link icon, a filled star for a link that opens the review form), the name over the short address,
-// Location ("All locations" for a link that asks which shop), Opens ("The link page" / "The Google
-// review form") and the counts. The second card is a link's sheet (LinkSheet.jsx): "Last 30 days",
+// Locations → Guest pages (Links, then QR codes, until 2026-12-02): Juniper Coffee's guest pages
+// with their QR codes, and what one code was pressed for. The list is the web's since the same day
+// (frontend/src/pages/link/LinksPage.jsx): "New QR code", a row a location's guest page (a pin tile,
+// its name over "3 QR codes · its address", the total) and its QR codes set in under it with a
+// corner (a link tile, a filled star for a code that opens the review form, the name over the short
+// address or "Opens the Google review form", its count). The second card
+// is a code's page (LinkDetailed.jsx): "Last 30 days",
 // "Buttons pressed", one row per button with its count; nothing is kept about who.
 const { page } = require('../kit.cjs')
 
@@ -13,11 +15,18 @@ const PLUS = '<path d="M12 5v14M5 12h14"/>'
 const svgIcon = (paths, { size = 20, stroke = 2.2, fill = 'none' } = {}) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`
 
-const ROWS = [
-  { name: 'Counter stand', code: 'k7m2qpx', where: 'Main St', opens: 'The link page', n: 312, on: true },
-  { name: 'Instagram bio', code: 'hb3wd9e', where: 'All locations', opens: 'The link page', n: 156 },
-  { name: 'Window sticker', code: 'p2xs7ta', where: 'Harbor St', opens: 'The link page', n: 97 },
-  { name: 'Receipt QR', code: 'r4vn8tq', where: 'Main St', opens: 'The Google review form', n: 88, review: true },
+const PIN = '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'
+const PAGES = [
+  {
+    name: 'Main St',
+    address: '214 Main St',
+    codes: [
+      { name: 'Counter stand', code: 'k7m2qpx', n: 312, on: true },
+      { name: 'Instagram bio', code: 'hb3wd9e', n: 156 },
+      { name: 'Receipt QR', code: 'r4vn8tq', n: 88, review: true },
+    ],
+  },
+  { name: 'Harbor St', address: '38 Harbor St', codes: [{ name: 'Window sticker', code: 'p2xs7ta', n: 97 }] },
 ]
 
 const PRESSES = [
@@ -31,23 +40,32 @@ const body = `
 <div class="card" style="left:57px;top:132px;width:800px;padding:32px 36px 22px">
   <div style="display:flex;align-items:center;justify-content:space-between">
     <div>
-      <div class="title">Links</div>
+      <div class="title">Guest pages</div>
       <div class="sub" style="font-size:18px">Juniper Coffee · 2 locations</div>
     </div>
-    <span class="new">${svgIcon(PLUS, { size: 18, stroke: 2.6 })} New link</span>
+    <span class="new">${svgIcon(PLUS, { size: 18, stroke: 2.6 })} New QR code</span>
   </div>
-  <div class="thead"><span>Link</span><span>Location</span><span>Opens</span><span class="r">30 days</span></div>
-  ${ROWS.map(
+  <div class="thead"><span>Guest page</span><span class="r">Opens · 30 days</span></div>
+  ${PAGES.map(
+    (pg) => `
+  <div class="prow">
+    <div class="lname">
+      <span class="tile">${svgIcon(PIN, { size: 21 })}</span>
+      <div style="min-width:0"><div class="pn">${pg.name}</div><div class="ad">${pg.codes.length} QR code${pg.codes.length === 1 ? '' : 's'} · ${pg.address}</div></div>
+    </div>
+    <span class="num pnum">${pg.codes.reduce((sum, c) => sum + c.n, 0)}</span>
+  </div>
+  ${pg.codes.map(
     (r) => `
   <div class="lrow${r.on ? ' on' : ''}">
     <div class="lname">
-      <span class="tile">${r.review ? svgIcon(STAR, { size: 20, stroke: 1.6, fill: 'currentColor' }) : svgIcon(LINK, { size: 20 })}</span>
-      <div style="min-width:0"><div class="nm">${r.name}</div><div class="ad">app.forkhr.com/l/${r.code}</div></div>
+      <span class="corner"></span>
+      <span class="tile sm">${r.review ? svgIcon(STAR, { size: 17, stroke: 1.6, fill: 'currentColor' }) : svgIcon(LINK, { size: 17 })}</span>
+      <div style="min-width:0"><div class="nm">${r.name}</div><div class="ad">${r.review ? 'Opens the Google review form' : `app.forkhr.com/l/${r.code}`}</div></div>
     </div>
-    <span class="cell">${r.where}</span>
-    <span class="cell">${r.opens}</span>
     <span class="num">${r.n}</span>
   </div>`,
+  ).join('')}`,
   ).join('')}
 </div>
 
@@ -68,18 +86,24 @@ const body = `
 
 const css = `
 .new { height:44px; padding:0 18px 0 14px; border-radius:99px; background:var(--ink); color:#fff; display:inline-flex; align-items:center; gap:8px; font-size:17px; font-weight:650; }
-.thead { margin-top:22px; display:grid; grid-template-columns:minmax(0,1fr) 150px 196px 80px; gap:14px; padding:0 0 10px; border-bottom:1.5px solid var(--hair); font-size:15px; font-weight:600; color:var(--faint); }
+.thead { margin-top:22px; display:grid; grid-template-columns:minmax(0,1fr) 180px; gap:14px; padding:0 0 10px; border-bottom:1.5px solid var(--hair); font-size:15px; font-weight:600; color:var(--faint); }
 .thead .r, .num { text-align:right; }
-.lrow { display:grid; grid-template-columns:minmax(0,1fr) 150px 196px 80px; gap:14px; align-items:center; padding:16px 0; border-bottom:1.5px solid var(--hair); }
+.prow { display:grid; grid-template-columns:minmax(0,1fr) 180px; gap:14px; align-items:center; padding:15px 0; border-bottom:1.5px solid var(--hair); }
+.pn { font-size:21px; font-weight:680; line-height:1.2; }
+.pnum { font-size:24px; color:var(--ink); }
+.lrow { display:grid; grid-template-columns:minmax(0,1fr) 180px; gap:14px; align-items:center; padding:11px 0 11px 22px; border-bottom:1.5px solid var(--hair); }
 .lrow:last-child { border-bottom:0; }
-.lrow.on { margin:0 -16px; padding:16px; border-radius:18px; background:#F4F2EF; border-bottom-color:transparent; }
+.lrow.on { margin:0 -16px; padding:11px 16px 11px 38px; border-radius:18px; background:#F4F2EF; border-bottom-color:transparent; }
+.corner { width:14px; height:24px; margin-top:-22px; border-left:1.5px solid var(--hair); border-bottom:1.5px solid var(--hair); border-bottom-left-radius:8px; flex-shrink:0; }
+.lrow.on .corner { border-color:#D9D5CF; }
+.tile.sm { width:38px; height:38px; border-radius:12px; }
 .lname { display:flex; align-items:center; gap:14px; min-width:0; }
 .tile { width:46px; height:46px; border-radius:14px; background:var(--warm-100); color:var(--ink-2); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
 .lrow.on .tile { background:#fff; }
-.nm { font-size:20px; font-weight:600; line-height:1.2; }
+.nm { font-size:18px; font-weight:580; line-height:1.2; }
 .ad { margin-top:2px; font-size:15px; color:var(--muted); white-space:nowrap; }
 .cell { font-size:16px; color:var(--muted); font-weight:500; white-space:nowrap; }
-.num { font-size:22px; font-weight:650; color:var(--ink-2); }
+.num { font-size:20px; font-weight:600; color:var(--ink-2); }
 .figs { margin-top:18px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 .figs div { background:#F4F2EF; border-radius:16px; padding:12px 16px; }
 .figs b { display:block; font-size:30px; font-weight:680; letter-spacing:-0.01em; line-height:1.1; }
