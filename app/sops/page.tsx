@@ -35,7 +35,7 @@ const templates = ['Shift routines', 'Temperature checks', 'Waste', 'Cash log', 
 
 const moved = [
   { icon: <Trash2 className="h-5 w-5" />, was: 'Waste control', now: 'Waste log board', desc: 'Item, quantity, reason. Cost comes from the supply product.' },
-  { icon: <Wrench className="h-5 w-5" />, was: 'Maintenance logs', now: 'Equipment care board', desc: 'Machines as items. Daily cleans and weekly inspections on a schedule.' },
+  { icon: <Wrench className="h-5 w-5" />, was: 'Maintenance logs', now: 'Equipment care checklists', desc: 'Daily cleans and weekly inspections on a schedule, and a Repair requests workflow for what breaks.' },
   { icon: <AlertTriangle className="h-5 w-5" />, was: 'Incident reports', now: 'Incident tracker board', desc: 'Report with severity and photos. Review to resolved, with who and when.' },
 ]
 
