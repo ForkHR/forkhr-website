@@ -20,7 +20,7 @@ type Row = {
 
 const ROWS: Row[] = [
   { time: '6:30 AM', title: 'Luis Romero', sub: 'Opening shift · was Maya Chen', face: { initials: 'LR', color: '#C2410C', round: true }, isNew: true },
-  { time: '6:30 AM', title: 'Opening checklist', sub: '12 steps · for the opener', mark: { icon: ClipboardCheck, bg: 'rgb(238,255,240)', fg: 'rgb(25,128,42)' } },
+  { time: '6:30 AM', title: 'Opening checklist', sub: '12 steps · on the opening shift', mark: { icon: ClipboardCheck, bg: 'rgb(238,255,240)', fg: 'rgb(25,128,42)' } },
   { time: '6:45 AM', title: 'Rise Bakery', sub: 'Delivery · 48 pastries', face: { initials: 'RB', color: '#9A3412' } },
   { time: '2:00 PM', title: 'Priya Nair', sub: 'Closing shift', face: { initials: 'PN', color: '#BE185D', round: true } },
   { time: '5:00 PM', title: 'Surprise bags', sub: '6 ready for pickup', mark: { icon: Croissant, bg: 'rgb(255,241,251)', fg: 'rgb(190,40,150)' } },

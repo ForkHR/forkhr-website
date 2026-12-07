@@ -71,7 +71,7 @@ export default function SaucePage() {
           <div className="mt-12 md:mt-14">
             <SauceTasks />
           </div>
-          <p className="mt-8 text-[15px] leading-relaxed text-warm-500">Also: timecards, events, checklists and log entries, new employees, terminations, FAQs, policies, sales orders and service requests.</p>
+          <p className="mt-8 text-[15px] leading-relaxed text-warm-500">Also: timecards, events, checklists and log entries, to-dos and to-do lists, checklists put on shifts, new employees, terminations, FAQs, policies, sales orders and service requests.</p>
         </div>
       </section>
 

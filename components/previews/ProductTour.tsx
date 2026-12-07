@@ -17,7 +17,7 @@ import { usePrefersReducedMotion } from './useSequence'
 // title bar says which screen it is; a segment names its screen on hover or keyboard focus.
 const TABS: { key: string; label: string; title: string; Demo: ComponentType<{ className?: string }> }[] = [
   { key: 'schedule', label: 'Schedule', title: 'Fork · Schedule', Demo: SchedulePreview },
-  { key: 'sops', label: 'Checklists', title: 'Fork · SOPs', Demo: SopsPreview },
+  { key: 'sops', label: 'Checklists', title: 'Fork · Checklists', Demo: SopsPreview },
   { key: 'feed', label: 'Feed', title: 'Fork · Feed', Demo: FeedPreview },
   { key: 'reviews', label: 'Reviews', title: 'Fork · Performance · Maya Chen', Demo: PerformancePreview },
   { key: 'vendors', label: 'Vendor chat', title: 'Fork · Chat · Bluebird Dairy', Demo: VendorChatPreview },

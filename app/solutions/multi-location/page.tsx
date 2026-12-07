@@ -65,7 +65,7 @@ const benefits = [
   {
     icon: <BarChart3 className="w-5 h-5" />,
     title: 'Location comparison reports',
-    desc: 'Compare labor cost, overtime, waste, SOP completion and purchasing across every location. Spot underperforming sites and share best practices from top performers.',
+    desc: 'Compare labor cost, overtime, waste, checklist completion and purchasing across every location. Spot underperforming sites and share best practices from top performers.',
   },
   {
     icon: <Users className="w-5 h-5" />,
@@ -75,7 +75,7 @@ const benefits = [
   {
     icon: <Eye className="w-5 h-5" />,
     title: 'Real-time activity feed',
-    desc: 'See what is happening across your network in real time — new hires, completed SOP runs, submitted forms, clock-ins, vendor orders and more.',
+    desc: 'See what is happening across your network in real time — new hires, completed checklists, submitted forms, clock-ins, vendor orders and more.',
   },
 ]
 

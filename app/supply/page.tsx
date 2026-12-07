@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 // flags a short, an extra and a damaged case. The count's low-stock push, Par refill, "Submitted",
 // and the credit a café records for a vendor not on Fork (web "Credited") are the app's.
 const order: DayStop[] = [
-  { kind: 'moment', day: 'Tue', time: '9:30 PM', app: 'Stock counts', where: 'Main St', text: 'Closing count: whole milk at 4 gallons, par 12. The manager gets a low-stock push.', tag: 'Low stock', tone: 'warn' },
+  { kind: 'moment', day: 'Tue', time: '9:30 PM', app: 'Inventory', where: 'Main St', text: 'The count on the closing shift: whole milk at 4 gallons, par 12. The manager gets a low-stock push.', tag: 'Low stock', tone: 'warn' },
   { kind: 'moment', day: 'Tue', time: '9:34 PM', app: 'Supply', where: 'Bluebird Dairy', text: "Par refill put what was short on Thursday's order. It went out as an email.", tag: 'Submitted', tone: 'brand' },
   {
     kind: 'feature',
@@ -110,7 +110,7 @@ export default function SupplyPage() {
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               {[
-                { icon: <ClipboardList className="h-4 w-4" />, t: 'Count lists', d: 'Walk-in, dry storage, bar.' },
+                { icon: <ClipboardList className="h-4 w-4" />, t: 'Count lists', d: 'Walk-in, dry storage, bar. Due on the shifts that carry them.' },
                 { icon: <MapPin className="h-4 w-4" />, t: 'Per location', d: 'Each site, its own pars.' },
                 { icon: <RefreshCw className="h-4 w-4" />, t: 'Par refill', d: 'One tap puts what is below par in the cart.' },
                 { icon: <BarChart3 className="h-4 w-4" />, t: 'Usage over time', d: 'Per product, per week.' },

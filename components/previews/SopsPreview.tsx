@@ -1,17 +1,18 @@
 'use client'
 
-import { Camera, Check, ClipboardList, Repeat, Thermometer, Trash2, Workflow, Wrench } from 'lucide-react'
+import { Camera, Check, ClipboardList, Thermometer } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Checkbox, IconTile, Initials, Pill, Progress } from './bits'
 import { useInView, useSequence } from './useSequence'
 
-// SOPs: the boards in the sidebar and an opening checklist being run on the right.
-const BOARDS = [
-  { name: 'Opening & closing', kind: 'Routine', icon: <Repeat />, due: '1 due', color: 'bg-forest-500' },
-  { name: 'Fridges & freezers', kind: 'Log', icon: <Thermometer />, due: '3 checks', color: 'bg-ok-500' },
-  { name: 'Waste log', kind: 'Log', icon: <Trash2 />, due: '', color: 'bg-warn-500' },
-  { name: 'Equipment care', kind: 'Routine', icon: <Wrench />, due: '8 PM', color: 'bg-plum-600' },
-  { name: 'Incidents', kind: 'Workflow', icon: <Workflow />, due: '', color: 'bg-bad-500' },
+// Operations: the shift work Maya's opening shift carries at the left (a checklist, a logbook, a
+// count list and her to-dos, as Today lists them), and the opening checklist being ticked on the right.
+const SHIFT_WORK = [
+  { name: 'Opening', note: '5 steps', color: 'bg-forest-500' },
+  { name: 'Fridge temps', note: 'Logbook', color: 'bg-ok-500' },
+  { name: 'Morning count', note: '24 items', color: 'bg-warn-500' },
+  { name: 'Restock the cups', note: 'To-do', color: 'bg-plum-600' },
+  { name: 'Summer cleaning', note: '3 left', color: 'bg-bad-500' },
 ]
 
 const STEPS = [
@@ -31,23 +32,23 @@ export default function SopsPreview({ className }: { className?: string }) {
   return (
     // minmax(0, …) tracks: truncated labels must not stretch the grid past a phone-width frame
     <div ref={ref} className={cn('grid grid-cols-1 text-warm-950 @lg:grid-cols-[170px_minmax(0,1fr)]', className)}>
-      {/* Boards */}
+      {/* What the shift carries */}
       <aside className="hidden border-r border-warm-100 bg-warm-50 @lg:block">
-        <div className="px-3 pb-1.5 pt-3 text-[10px] font-bold uppercase tracking-wider text-warm-400">Boards</div>
-        {BOARDS.map((b, i) => (
+        <div className="px-3 pb-1.5 pt-3 text-[10px] font-bold text-warm-400">On your shift</div>
+        {SHIFT_WORK.map((b, i) => (
           <div key={b.name} className={cn('flex items-center gap-2 px-3 py-2 text-[11px]', i === 0 && 'bg-white font-semibold')}>
             <span className={cn('h-1.5 w-1.5 rounded-full', b.color)} />
             <span className="min-w-0 flex-1 truncate">{b.name}</span>
-            {b.due && <span className="text-[9px] text-warm-400">{b.due}</span>}
+            {b.note && <span className="text-[9px] text-warm-400">{b.note}</span>}
           </div>
         ))}
         <div className="px-3 pb-3 pt-2 text-[10px] text-warm-400">
-          <div className="mb-1 font-bold uppercase tracking-wider">All runs</div>
-          <div>Today · 6 done · 2 due</div>
+          <div className="mb-1 font-bold">Opening shift</div>
+          <div>6:30 AM – 2:30 PM · Main St</div>
         </div>
       </aside>
 
-      {/* Run */}
+      {/* The entry */}
       <div className="relative">
         {/* Phone-width frames (under @xs) drop the icon and the assignee so the status fits */}
         <div className="flex items-center gap-3 border-b border-warm-100 px-4 py-3">
@@ -57,7 +58,7 @@ export default function SopsPreview({ className }: { className?: string }) {
           <div className="min-w-0 flex-1">
             <div className="truncate text-[13px] font-semibold">Opening checklist</div>
             <div className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[11px] text-warm-500">
-              <span className="truncate">Main St · due 7:30 AM</span>
+              <span className="truncate">Opening shift</span>
               <span className="hidden items-center gap-1.5 @xs:inline-flex">
                 · <Initials name="Maya Chen" size={14} /> Maya
               </span>
@@ -113,9 +114,9 @@ export default function SopsPreview({ className }: { className?: string }) {
         </ul>
 
         <div className="flex items-center justify-between border-t border-warm-100 px-4 py-2.5 text-[10.5px] text-warm-400">
-          <span>Steps, photos, temperatures and signatures are kept on the run</span>
-          <span data-on={complete} className="pv-pop inline-flex items-center gap-1 font-semibold text-ok-600">
-            <Check className="h-3 w-3" /> 4 min early
+          <span>Photos, temperatures and signatures stay on the entry, with who did each</span>
+          <span data-on={complete} className="pv-pop inline-flex shrink-0 items-center gap-1 whitespace-nowrap font-semibold text-ok-600">
+            <Check className="h-3 w-3" /> All done
           </span>
         </div>
       </div>

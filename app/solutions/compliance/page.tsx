@@ -60,8 +60,8 @@ const benefits = [
   },
   {
     icon: <AlertTriangle className="w-5 h-5" />,
-    title: 'Incident boards in SOPs',
-    desc: 'Report what happened with severity and photos, move it through review to resolved, and keep every status change with who and when. An incident is a run on a board, next to your other procedures.',
+    title: 'Incident reports as a workflow',
+    desc: 'Report what happened with severity and photos, move it through review to resolved, and keep every stage change with who and when. An incident is an entry of a workflow in Operations, next to your checklists and logbooks.',
   },
   {
     icon: <Shield className="w-5 h-5" />,

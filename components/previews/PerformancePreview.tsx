@@ -6,7 +6,7 @@ import { Initials, Pill, RatingDots, SectionLabel, Toast, type PillTone } from '
 import { useInView, useSequence } from './useSequence'
 
 // A 90-day review being written: the manager rates from the record Fork already keeps
-// (attendance, shift flags, tasks, training, recognition), proposes a raise, the owner approves
+// (attendance, shift flags, shift work, training, recognition), proposes a raise, the owner approves
 // it and the new rate lands on the pay rate. Status names are the app's (pages/performance).
 const QUESTIONS = [
   { text: 'Knows the job', value: 4 },
@@ -21,7 +21,7 @@ const RECORD = [
   { label: 'Absences', value: '2' },
   { label: 'Great shifts', value: '4' },
   { label: 'Covered for others', value: '3' },
-  { label: 'Shift tasks done', value: '94%' },
+  { label: 'Shift work done', value: '94%' },
   { label: 'Courses', value: '2' },
   { label: 'Recognitions', value: '★ 3' },
 ]

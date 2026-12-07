@@ -115,14 +115,14 @@ const shop: ProductGroup = {
   sub: 'Calendar, checklists, reports',
   icon: ClipboardCheck,
   href: '/products',
-  pitch: 'Every opening, closing and temp check done the same way, reminders at the right moment, and a feed people confirm they read.',
+  pitch: 'Every opening, closing and temp check done the same way, to-dos that get done, reminders at the right moment, and a feed people confirm they read.',
   items: [
-    { name: 'Calendar', desc: 'Everything with a date on one page', icon: CalendarRange, href: '/#calendar' },
-    { name: 'Checklists & logs', desc: 'Opening, closing, temps, waste, equipment', icon: ClipboardCheck, href: '/sops' },
+    { name: 'Calendar', desc: 'Every day in the app: shifts, checklists, deliveries', icon: CalendarRange, href: '/#calendar' },
+    { name: 'Checklists & to-dos', desc: 'Opening, closing, temps, waste, to-dos', icon: ClipboardCheck, href: '/sops' },
     { name: 'Reminders', desc: 'Shift, clock-out and break reminders', icon: BellRing, href: '/reminders' },
     { name: 'App blocker', desc: 'Phones away during shifts', icon: ShieldBan, href: '/app-blocker' },
     { name: 'Feed', desc: 'Updates, recognitions, surveys', icon: Megaphone, href: '/products#feed' },
-    { name: 'Reports', desc: 'Labor, sales vs. labor, checklists', icon: PieChart, href: '/products#reports' },
+    { name: 'Reports', desc: 'Labor, sales vs. labor, purchasing', icon: PieChart, href: '/products#reports' },
   ],
 }
 
@@ -136,7 +136,7 @@ const vendors: ProductGroup = {
   free: true,
   items: [
     { name: 'Order from vendors', desc: 'One-time and standing orders', icon: Package, href: '/supply' },
-    { name: 'Stock counts', desc: 'Par levels and what to reorder', icon: ScanBarcode, href: '/supply#inventory' },
+    { name: 'Inventory', desc: 'Counts on the shift, par levels, what to reorder', icon: ScanBarcode, href: '/supply#inventory' },
     { name: 'Vendor chat', desc: 'Email for the ones not on Fork', icon: MessagesSquare, href: '/supply#chat' },
     { name: 'Suppliers', desc: 'Vendors already on Fork', icon: Store, href: '/suppliers' },
   ],

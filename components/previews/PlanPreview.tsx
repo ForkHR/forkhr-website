@@ -20,7 +20,7 @@ const EXPECTATIONS: Exp[] = [
   },
   {
     text: 'Finish the closing checklist every close',
-    measure: 'Closing runs on the SOP board',
+    measure: 'Shift work done on their closing shifts',
     states: [
       { from: 0, label: 'Open', tone: 'neutral' },
       { from: 3, label: 'At risk', tone: 'warn' },

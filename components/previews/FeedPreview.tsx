@@ -1,6 +1,6 @@
 'use client'
 
-import { ClipboardCheck, Heart, MessageCircle, Pin, Star, ThumbsUp } from 'lucide-react'
+import { FileText, Heart, MessageCircle, Pin, Star, ThumbsUp } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { AvatarStack, Initials, Pill } from './bits'
 import { useInView, useSequence } from './useSequence'
@@ -45,9 +45,9 @@ export default function FeedPreview({ className }: { className?: string }) {
             Read the updated checklist before your next closing shift. The float count moves to the end, and every close needs a photo of the line.
           </p>
           <div className="mt-2.5 inline-flex items-center gap-2 rounded-lg border border-warm-200 bg-warm-50 px-2.5 py-1.5 text-[11px]">
-            <ClipboardCheck className="h-3.5 w-3.5 text-warm-500" />
-            <span className="font-medium">Closing checklist · v3</span>
-            <span className="text-warm-400">SOP</span>
+            <FileText className="h-3.5 w-3.5 text-warm-500" />
+            <span className="font-medium">Closing procedure v3</span>
+            <span className="text-warm-400">PDF</span>
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-3 border-t border-warm-100 pt-2.5">

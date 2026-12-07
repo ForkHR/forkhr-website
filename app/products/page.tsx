@@ -65,7 +65,7 @@ import { CTA_PRIMARY, PLATFORM_FEE_BPS, REGISTER_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 const description =
-  'Every Fork product: scheduling, timecards, chat, performance reviews, people & HR, hiring, SOPs and checklists, reminders, an app blocker for shifts, a guest page and QR codes for every location, the feed, learning, reports, the AI assistant, ordering from vendors, receiving, selling and invoicing customers, an online storefront with guest checkout, surprise bags of what is left today, email marketing, delivery routes and service calls.'
+  'Every Fork product: scheduling, timecards, chat, performance reviews, people & HR, hiring, checklists and to-dos on the shifts that do them, logbooks and workflows, reminders, an app blocker for shifts, a guest page and QR codes for every location, the feed, learning, reports, the AI assistant, ordering from vendors, receiving, selling and invoicing customers, an online storefront with guest checkout, surprise bags of what is left today, email marketing, delivery routes and service calls.'
 
 export const metadata: Metadata = {
   title: 'Products — Fork | Scheduling, Reviews, SOPs, Supply, Sales & More',
@@ -104,10 +104,10 @@ const chapters: Chapter[] = [
     number: '02',
     label: 'Operations',
     title: 'Every shift, done the same way',
-    pitch: 'Checklists that start with the shift, reminders that check the clock, a page for every shop, a feed people confirm they read, and training in one tab.',
-    note: 'SOPs, courses and the AI assistant on Premium',
+    pitch: 'Checklists and to-dos that come with the shift, reminders that check the clock, a page for every shop, a feed people confirm they read, and training in one tab.',
+    note: 'Checklists, to-dos, courses and the AI assistant on Premium',
     items: [
-      { id: 'sops', label: 'SOPs & checklists', tier: 'premium', Icon: ClipboardCheck },
+      { id: 'sops', label: 'Checklists & to-dos', tier: 'premium', Icon: ClipboardCheck },
       { id: 'reminders', label: 'Reminders', tier: 'premium', Icon: BellRing, badge: 'New' },
       { id: 'app-blocker', label: 'App blocker', tier: 'premium', Icon: ShieldBan, badge: 'New' },
       { id: 'locations', label: 'Locations', tier: 'free', Icon: QrCode, badge: 'New' },
@@ -296,7 +296,7 @@ export default function ProductsPage() {
         badge="New"
         plan="pro"
         title="Reviews written from the record"
-        lede="Attendance, shift flags, tasks and training sit beside every question. Reviews start on their own."
+        lede="Attendance, shift flags, shift work and training sit beside every question. Reviews start on their own."
         bullets={['90-day and anniversary reviews, self reviews on a phone', 'Raises approved and applied to the pay rate', 'Check-ins, goals, team feedback; improvement plans (Premium)']}
         preview={<PerformancePreview />}
         previewTitle="Fork · Performance · Maya Chen"
@@ -341,12 +341,12 @@ export default function ProductsPage() {
         className="scroll-mt-36"
         plan="premium"
         title="Procedures your team runs on a phone"
-        lede="Checklists start with the shift or a QR scan. Temps, waste and cash are logs on the same engine."
-        bullets={['Opening, closing, temperature, waste, cash', 'Photos, numbers in range, signatures, timers', 'Reports: what was missed, where']}
+        lede="Checklists go on the shifts that do them, and one-off to-dos sit in lists. Temps, waste and cash go in logbooks."
+        bullets={['Opening and closing checklists on the shift', 'To-dos for one person, or a whole list on a shift', 'Photos, numbers in range, signatures, timers']}
         preview={<SopsPreview />}
-        previewTitle="Fork · SOPs · Opening checklist"
+        previewTitle="Fork · Checklists · Opening checklist"
         href="/sops"
-        hrefLabel="Explore SOPs"
+        hrefLabel="Explore checklists"
       />
       <FeatureRow
         id="reminders"
@@ -415,8 +415,8 @@ export default function ProductsPage() {
         className="scroll-mt-36"
         plan="essential"
         title="The numbers behind the shift"
-        lede="Labor, attendance, purchasing and SOP reports, by location."
-        bullets={['Labor cost, scheduled vs. actual', 'Sales vs. labor with Square', 'SOP reports: missed, waste, cash (Premium)']}
+        lede="Labor, attendance and purchasing reports by location, and a Summary on every checklist and logbook."
+        bullets={['Labor cost, scheduled vs. actual', 'Sales vs. labor with Square', 'What each checklist missed, by location (Premium)']}
         preview={<ReportPreview />}
         previewTitle="Fork · Reports · Sales vs. labor"
       />

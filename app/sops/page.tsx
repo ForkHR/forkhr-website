@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { AlertTriangle, Calendar, Camera, CheckSquare, Clock, FileText, Flame, Hash, Link2, ListChecks, PenLine, Play, QrCode, Repeat, ScanLine, Target, Thermometer, Timer, Trash2, Workflow, Wrench } from 'lucide-react'
+import { AlertTriangle, CalendarDays, Camera, CheckSquare, Clock, FileText, Flame, Hash, ListChecks, ListTodo, PenLine, Play, ScanLine, Thermometer, Timer, Workflow } from 'lucide-react'
 import Hero from '@/components/marketing/Hero'
 import SectionHeading from '@/components/marketing/SectionHeading'
 import CtaSection from '@/components/marketing/CtaSection'
@@ -8,59 +8,56 @@ import { Phone, SopsPreview, Window } from '@/components/previews'
 import FeatureGrid from '@/components/marketing/FeatureGrid'
 
 const description =
-  'SOPs in Fork: boards, procedures and runs for opening and closing checklists, temperature checks, waste and cash logs, equipment care, incidents and production. Scheduled, triggered by shifts or started from a QR code, and reported by location.'
+  'Checklists, to-dos, logbooks and workflows in Fork: opening and closing checklists that go on the shifts that do them, one-off to-dos kept in lists, temperature, waste and cash logbooks, and repair requests, incidents and expenses that move through stages. Ticked on a phone, with a Summary for each one by location.'
 
 export const metadata: Metadata = {
-  title: 'SOPs & Checklists — Fork | Opening, closing, temperature, waste and equipment logs',
+  title: 'SOPs & Checklists — Fork | Opening and closing checklists, to-dos, temperature, waste and cash logs',
   description,
   alternates: { canonical: '/sops' },
   openGraph: { title: 'SOPs & Checklists — Fork', description, url: 'https://forkhr.com/sops', images: ['/og-image.png'], type: 'website' },
   twitter: { card: 'summary_large_image', title: 'SOPs & Checklists — Fork', description, images: ['/og-image.png'] },
 }
 
+// Operations in the app (December 2026): Checklists · To-dos · Logbook · Workflows, with Inventory,
+// Reminders and the App blocker beside them. A checklist has no schedule of its own: it goes on the
+// shifts that do it. Equipment was removed; a machine's care is a checklist, a breakdown a repair request.
 const pieces = [
-  { title: 'Board', desc: 'The status flow, and the things it is about: fridges, machines, products.', icon: <ListChecks className="h-5 w-5" /> },
-  { title: 'Procedure', desc: 'The steps, who does them, when they start, what counts as a fail.', icon: <FileText className="h-5 w-5" /> },
-  { title: 'Run', desc: 'One execution on a phone, with readings, photos and signatures.', icon: <Play className="h-5 w-5" /> },
+  { title: 'Build it once', desc: 'The steps, from a template, from scratch or from a photo of the checklist on your wall.', icon: <FileText className="h-5 w-5" /> },
+  { title: 'Put it on shifts', desc: 'Drag it onto the shifts that do it, or onto a template shift so every week has it.', icon: <CalendarDays className="h-5 w-5" /> },
+  { title: 'Ticked on the shift', desc: 'Whoever works the shift sees it under their shift. One entry a shop a day, each tick saying who.', icon: <CheckSquare className="h-5 w-5" /> },
 ]
 
 const kinds = [
-  { icon: <Workflow className="h-4 w-4" />, name: 'Workflow', hint: 'Work that moves through statuses. Requests, approvals, incidents.', views: 'Board · timeline · list · table · calendar' },
-  { icon: <ListChecks className="h-4 w-4" />, name: 'Log', hint: 'Each run is a record. Waste, temperatures, cash.', views: 'Table' },
-  { icon: <Repeat className="h-4 w-4" />, name: 'Routine', hint: 'Recurring checks. Cleaning, equipment care, opening and closing.', views: 'Calendar · list · board' },
-  { icon: <Target className="h-4 w-4" />, name: 'Project', hint: 'One-off work where time per stage matters.', views: 'Board · timeline · list · table' },
+  { icon: <ListChecks className="h-4 w-4" />, name: 'Checklists', hint: 'The same steps every shift: opening, closing, the daily clean. On the shifts that do them, or started by hand.', views: 'For everyone, or for some jobs' },
+  { icon: <ListTodo className="h-4 w-4" />, name: 'To-dos', hint: 'One task for one person, due by a day and a time. Kept in lists, where a done to-do stays ticked.', views: 'On a shift, or a whole list on shifts' },
+  { icon: <Thermometer className="h-4 w-4" />, name: 'Logbook', hint: 'A record of what happened: fridge temperatures, waste, a cash closeout. An answer out of range is flagged.', views: 'Print or export any period' },
+  { icon: <Workflow className="h-4 w-4" />, name: 'Workflows', hint: 'Work that moves through your own stages: repair requests, incidents, expenses, projects.', views: 'Table · board' },
 ]
 
-const templates = ['Shift routines', 'Temperature checks', 'Waste', 'Cash log', 'Cleaning', 'Equipment care', 'Incident tracker', 'Batch production', 'Coffee bar', 'Menu items', 'Requests', 'Expenses', 'Projects']
-
-const moved = [
-  { icon: <Trash2 className="h-5 w-5" />, was: 'Waste control', now: 'Waste log board', desc: 'Item, quantity, reason. Cost comes from the supply product.' },
-  { icon: <Wrench className="h-5 w-5" />, was: 'Maintenance logs', now: 'Equipment care board', desc: 'Machines as items. Daily cleans and weekly inspections on a schedule.' },
-  { icon: <AlertTriangle className="h-5 w-5" />, was: 'Incident reports', now: 'Incident tracker board', desc: 'Report with severity and photos. Review to resolved, with who and when.' },
-]
+const templates = ['Café opening & closing', 'Kitchen opening & closing', 'Bar opening & closing', 'Store opening & closing', 'Cleaning', 'Restroom checks', 'Safety walk', 'Waste', 'Cash log', 'Deliveries received', 'Incidents', 'Repair requests', 'Expenses', 'Projects']
 
 const stepTypes = [
   { icon: <CheckSquare className="h-4 w-4" />, name: 'Checkbox', desc: 'Done or not' },
-  { icon: <Hash className="h-4 w-4" />, name: 'Number in a range', desc: 'Out of range fails the run' },
-  { icon: <ListChecks className="h-4 w-4" />, name: 'Choice', desc: 'Good / Needs attention / Out of service' },
+  { icon: <Hash className="h-4 w-4" />, name: 'Number in a range', desc: 'Out of range fails the entry' },
+  { icon: <ListChecks className="h-4 w-4" />, name: 'Choice', desc: 'Up to 12 options, one or several' },
   { icon: <Camera className="h-4 w-4" />, name: 'Photo', desc: 'One or several' },
   { icon: <PenLine className="h-4 w-4" />, name: 'Signature', desc: 'Drawn on the phone' },
   { icon: <Timer className="h-4 w-4" />, name: 'Timer', desc: 'Target and elapsed time' },
-  { icon: <ScanLine className="h-4 w-4" />, name: 'Scan', desc: 'QR or barcode, matched to the item' },
+  { icon: <ScanLine className="h-4 w-4" />, name: 'Scan', desc: 'A QR code or barcode, or one code in particular' },
   { icon: <FileText className="h-4 w-4" />, name: 'Instruction', desc: 'How to do it' },
   { icon: <Flame className="h-4 w-4" />, name: 'Critical control point', desc: 'A fail schedules a recheck and needs a corrective action' },
 ]
 
 const triggers = [
-  { icon: <Calendar className="h-4 w-4" />, name: 'On a schedule', desc: 'Daily, weekly, monthly, or every N days.' },
-  { icon: <Clock className="h-4 w-4" />, name: 'When a shift starts or ends', desc: 'The opener gets the opening checklist.' },
-  { icon: <Link2 className="h-4 w-4" />, name: 'When another run finishes', desc: 'Morning bake done? Restock the case.' },
-  { icon: <Thermometer className="h-4 w-4" />, name: 'When a date is reached', desc: 'Use-by dates start the check.' },
-  { icon: <QrCode className="h-4 w-4" />, name: 'From a QR code', desc: 'Scan the fridge, start its check.' },
-  { icon: <Play className="h-4 w-4" />, name: 'By hand', desc: 'When something comes up.' },
+  { icon: <Clock className="h-4 w-4" />, name: 'On the shifts that do it', desc: 'The opening checklist goes on the opening shifts.' },
+  { icon: <CalendarDays className="h-4 w-4" />, name: 'On a template shift', desc: 'Every week built from the template brings it.' },
+  { icon: <AlertTriangle className="h-4 w-4" />, name: 'Must be completed', desc: 'Steps left? The last one out is asked before clocking out, and the managers are told.' },
+  { icon: <Thermometer className="h-4 w-4" />, name: 'Logbooks and counts too', desc: 'A shift can carry a count list or a logbook that needs an entry.' },
+  { icon: <ListTodo className="h-4 w-4" />, name: 'A to-do on a shift', desc: "For whoever works it, due by the shift's end." },
+  { icon: <Play className="h-4 w-4" />, name: 'By hand', desc: 'A checklist on no shift is started when it is needed.' },
 ]
 
-const reports = ['Overview', 'Routines', 'Waste', 'Cash movement', 'Projects', 'Expenses', 'Staff']
+const reports = ['Last 7 days', 'On time', 'Missed', 'Steps left undone', 'Readings out of range', 'Waste', 'Cash', 'Expenses', 'Time in each stage']
 
 export default function SopsPage() {
   return (
@@ -69,11 +66,11 @@ export default function SopsPage() {
         crumb={{ label: 'Products', href: '/products', current: 'SOPs & checklists' }}
         plan="premium"
         title="Procedures your team actually follows"
-        lede="Opening, closing, temps, waste and equipment care. Same way, every shift, on a phone."
+        lede="Opening, closing, temps, waste and to-dos, on the shifts that do them. Same way, every shift, on a phone."
         secondaryHref="#how"
         secondaryLabel="How it works"
         aside={
-          <Window title="Fork · SOPs · Opening checklist">
+          <Window title="Fork · Checklists · Opening checklist">
             <SopsPreview />
           </Window>
         }
@@ -81,7 +78,7 @@ export default function SopsPage() {
 
       <section id="how" className="scroll-mt-24 border-b border-warm-100">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <SectionHeading title="Three pieces, one engine" lede="A fridge check and a bake batch are the same object with different steps." />
+          <SectionHeading title="Made once, carried by the shifts" lede="Put the opening checklist on the opening shifts. Change it once and every shift carrying it follows." />
           <FeatureGrid className="mt-12" columns={3} size="lg" items={pieces.map((p, i) => ({ icon: p.icon, title: p.title, desc: p.desc, meta: `0${i + 1}` }))} />
         </div>
       </section>
@@ -90,7 +87,7 @@ export default function SopsPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <div className="grid items-start gap-12 md:grid-cols-[1fr_1.4fr] md:gap-16">
             <div className="md:sticky md:top-32">
-              <SectionHeading title="Four kinds of board" lede="Start from a template. Change anything." />
+              <SectionHeading title="Four pages in Operations" lede="Start from a template. Change anything." />
               <div className="mt-8 flex flex-wrap gap-2">
                 {templates.map((t) => (
                   <span key={t} className="rounded-full border border-warm-200 bg-white px-3 py-1.5 text-[13px] font-medium text-warm-600">
@@ -115,26 +112,6 @@ export default function SopsPage() {
         </div>
       </section>
 
-      <section id="logs" className="scroll-mt-24 border-b border-warm-100">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <SectionHeading title="Now boards, not separate products" lede="Three apps became three boards. They share steps, triggers, photos and reports." />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {moved.map((m) => (
-              <div key={m.was} className="surface p-6">
-                <div className="flex items-center gap-2 text-[12px] font-medium text-warm-400">
-                  <span className="line-through">{m.was}</span>
-                  <span>→</span>
-                  <span className="text-forest-600">{m.now}</span>
-                </div>
-                <div className="mt-4 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-warm-100 text-warm-700">{m.icon}</div>
-                <h3 className="mt-3 text-base font-semibold text-warm-950">{m.now}</h3>
-                <p className="mt-1.5 text-[14px] leading-relaxed text-warm-600">{m.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="border-b border-warm-100 bg-warm-50">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <SectionHeading title="What a step can ask for" lede="Required, conditional, or limited to a job." />
@@ -146,7 +123,7 @@ export default function SopsPage() {
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
           <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
             <div>
-              <SectionHeading title="Runs start themselves" lede="Fork creates the run, assigns it, and chases it when late." />
+              <SectionHeading title="It comes with the shift" lede="Fork makes the entry when the shift's day starts, and asks the last one out before they clock out." />
               <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 {triggers.map((t) => (
                   <div key={t.name} className="flex items-start gap-3">
@@ -176,7 +153,7 @@ export default function SopsPage() {
                 <PlanBadge tier="premium" />
               </div>
               <h2 className="mt-3 text-2xl font-semibold tracking-tight text-warm-950">What was missed, where, and what it cost</h2>
-              <p className="mt-2 text-sm leading-relaxed text-warm-500">Seven reports by location. Print or export as PDF.</p>
+              <p className="mt-2 text-sm leading-relaxed text-warm-500">A Summary on every checklist, logbook and workflow, by location, over any period.</p>
             </div>
             <div className="flex flex-1 flex-wrap gap-2 md:border-l md:border-warm-200 md:pl-12">
               {reports.map((r) => (
@@ -189,7 +166,7 @@ export default function SopsPage() {
         </div>
       </section>
 
-      <CtaSection title="Run every shift the same way" lede="SOPs are part of Premium. $129 per location, unlimited employees." />
+      <CtaSection title="Run every shift the same way" lede="Checklists, to-dos, logbooks and workflows are part of Premium. $129 per location, unlimited employees." />
     </main>
   )
 }

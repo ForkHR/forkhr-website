@@ -47,14 +47,14 @@ const day: DayStop[] = [
     kind: 'feature',
     time: '7:00 AM',
     plan: 'premium',
-    title: 'The opening checklist starts with the shift',
-    lede: "Alarm, walk-in temperature, a photo of the line, the float. On the opener's phone, the same way every morning.",
-    bullets: ['Opening, closing, temperature and waste logs', 'A failed check schedules a recheck', 'Reports on what was missed, and where'],
+    title: 'The opening checklist comes with the shift',
+    lede: "Alarm, walk-in temperature, a photo of the line, the float. Under the opener's shift on their phone, the same way every morning.",
+    bullets: ['Put on the opening shifts once, through the template', 'A failed check schedules a recheck', 'Steps left? Asked before clocking out'],
     preview: <SopsPreview />,
-    previewTitle: 'Fork · SOPs · Opening checklist',
+    previewTitle: 'Fork · Checklists · Opening checklist',
     frame: 'phone',
     href: '/sops',
-    hrefLabel: 'Explore SOPs',
+    hrefLabel: 'Explore checklists',
   },
   {
     kind: 'feature',
@@ -85,7 +85,7 @@ const day: DayStop[] = [
     hrefLabel: 'See scheduling',
   },
   { kind: 'moment', time: '5:12 PM', app: 'Surprise bags', where: 'Main St', text: 'Sam showed the code K7RT and took home the two pastry bags reserved at 2:18.', tag: 'Picked up', tone: 'ok' },
-  { kind: 'moment', time: '10:12 PM', app: 'SOPs', where: 'Main St', text: 'Closing checklist done four minutes early. The till matches.', tag: 'Done', tone: 'ok' },
+  { kind: 'moment', time: '10:12 PM', app: 'Checklists', where: 'Main St', text: 'Closing checklist done before anyone clocked out. The till matches.', tag: 'Done', tone: 'ok' },
 ]
 
 const trust = [
@@ -171,7 +171,7 @@ export default function Home() {
             <SauceTasks />
           </div>
           <p className="mt-8 text-[15px] leading-relaxed text-warm-500">
-            Also: timecards, events, checklists and logs, new employees, sales orders, service calls, FAQs and policies. And questions, like who is working Saturday or what is low on stock.
+            Also: timecards, events, checklists and logs, to-dos, new employees, sales orders, service calls, FAQs and policies. And questions, like who is working Saturday or what is low on stock.
           </p>
           <div className="mt-14 border-t border-warm-100 pt-12">
             <FeatureGrid columns={4} items={trust} />
@@ -182,7 +182,7 @@ export default function Home() {
       {/* Where it lands: one day of the calendar, up close (sketch H, the owner's pick of 2026-11-23, after a week grid beside a chat window and then a week grid with a chat card were "crowded" and "so bad") */}
       <section id="calendar" className="scroll-mt-24 border-b border-warm-100 bg-warm-50">
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <SectionHeading title="It lands where everyone looks" lede="What Sauce makes goes on the calendar, next to the shifts, checklists and deliveries already there. The people it touches hear about it in the chat." />
+          <SectionHeading title="It lands where everyone looks" lede="What Sauce makes goes on the schedule and the app's calendar, next to the shifts, checklists and deliveries already there. The people it touches hear about it in the chat." />
           <CalendarDay />
         </div>
       </section>

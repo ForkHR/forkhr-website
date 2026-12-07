@@ -86,7 +86,7 @@ const franchisePlaybook = [
   },
   {
     phase: 'Daily operations',
-    items: ['Employees complete shift checklists', 'Managers review and approve timecards', 'Waste, temperatures and equipment care logged in SOPs', 'Pulse surveys run on schedule'],
+    items: ['Employees complete shift checklists', 'Managers review and approve timecards', 'Waste and temperatures logged on the shift', 'Pulse surveys run on schedule'],
   },
   {
     phase: 'Franchisor oversight',
@@ -229,7 +229,7 @@ export default function FranchisePage() {
               'Food safety procedures',
               'Customer service standards',
               'Waste and temperature logs',
-              'Equipment care routines',
+              'Repair requests',
               'HR & compliance docs',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">

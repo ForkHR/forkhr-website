@@ -60,4 +60,4 @@ export const SEGMENTS = [
 export const SITE_TAGLINE = 'One app for the team, the shifts and the money. Free to order and sell.'
 
 export const SITE_DESCRIPTION =
-  'Fork runs the whole business from one app: schedules, timecards, chat and performance reviews for your team, SOPs and a feed that keep every shift consistent, orders to your vendors and invoices to your customers, even when they are not on Fork.'
+  'Fork runs the whole business from one app: schedules, timecards, chat and performance reviews for your team, checklists, to-dos and a feed that keep every shift consistent, orders to your vendors and invoices to your customers, even when they are not on Fork.'

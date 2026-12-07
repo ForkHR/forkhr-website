@@ -19,7 +19,7 @@ import FeatureGrid from '@/components/marketing/FeatureGrid'
 
 const title = 'Performance Reviews — Fork | Reviews for hourly teams, written from the record'
 const description =
-  'Performance reviews for hourly teams: 90-day and anniversary reviews that start on their own, written with attendance, shifts, tasks and training beside every question. Self reviews on a phone, raises applied to pay rates, check-ins, goals, anonymous manager feedback and improvement plans.'
+  'Performance reviews for hourly teams: 90-day and anniversary reviews that start on their own, written with attendance, shifts, shift work and training beside every question. Self reviews on a phone, raises applied to pay rates, check-ins, goals, anonymous manager feedback and improvement plans.'
 
 export const metadata: Metadata = {
   title,
@@ -35,7 +35,7 @@ const signUp = registerUrl({ use: 'workplace', plan: 'pro' })
 
 const record = [
   { icon: <CalendarCheck className="h-4 w-4" />, name: 'Attendance', desc: 'Shifts worked, absences, on-time rate and missed clock-ins, from the schedule and the time clock.' },
-  { icon: <Flag className="h-4 w-4" />, name: 'On shift', desc: 'Great shifts, shifts covered for others and shift tasks done.' },
+  { icon: <Flag className="h-4 w-4" />, name: 'On shift', desc: 'Great shifts, shifts covered for others and the checklists on their shifts done.' },
   { icon: <ClipboardCheck className="h-4 w-4" />, name: 'SOPs', desc: 'Checklist runs completed, how many on time, how many passed.' },
   { icon: <GraduationCap className="h-4 w-4" />, name: 'Training', desc: 'Courses finished in the period, with dates.' },
   { icon: <Award className="h-4 w-4" />, name: 'Recognition', desc: 'Shout-outs and badges from the team.' },
@@ -76,7 +76,7 @@ const faqs = [
   },
   {
     q: 'What is "the record"?',
-    a: 'What Fork already knows about the person for the review period: shifts worked, absences, on-time clock-ins, shift flags and tasks, SOP runs, courses, recognitions and write-ups. It is filled in for you and saved with the review.',
+    a: 'What Fork already knows about the person for the review period: shifts worked, absences, on-time clock-ins, shift flags and shift work, SOP runs, courses, recognitions and write-ups. It is filled in for you and saved with the review.',
   },
   {
     q: 'Do employees see their own record?',
@@ -279,7 +279,7 @@ export default function PerformancePage() {
         plan="pro"
         title="The months between reviews count too"
         lede="Book 1:1s with talking points and action items. Set goals Fork measures for you."
-        bullets={['Goals from the record: on-time clock-ins, shifts, tasks, SOP checks', 'Shared notes, and private ones for managers', 'All of it beside the next review']}
+        bullets={['Goals from the record: on-time clock-ins, shifts, shift work, SOP checks', 'Shared notes, and private ones for managers', 'All of it beside the next review']}
         preview={<CheckInPreview />}
         previewTitle="Fork · Performance · Check-in"
       />

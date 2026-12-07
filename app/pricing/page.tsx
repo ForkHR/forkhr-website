@@ -171,7 +171,7 @@ export default function PricingPage() {
             </table>
           </div>
           <p className="mt-6 text-sm text-warm-400">
-            Reports are unlocked one by one: labor and purchasing reports on Essential, attendance and SOP reports on Premium. Vendor and customer chat stays free on every plan.
+            Reports are unlocked one by one: labor and purchasing reports on Essential, attendance reports on Premium. Vendor and customer chat stays free on every plan.
           </p>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, BarChart3, CheckCircle2, ClipboardCheck, Package, Thermometer, Timer, Trash2, Wrench } from 'lucide-react'
+import { ArrowRight, BarChart3, CheckCircle2, ClipboardCheck, ListTodo, Package, Thermometer, Timer, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import Hero from '@/components/marketing/Hero'
 import SectionHeading from '@/components/marketing/SectionHeading'
@@ -9,7 +9,7 @@ import { ReportPreview, SopsPreview, Window } from '@/components/previews'
 import { CTA_DEMO, CTA_PRIMARY, DEMO_PATH, REGISTER_URL } from '@/lib/site'
 
 const description =
-  'Run a tighter operation with SOPs for opening, closing, temperature and waste logs, stock counts that feed orders, and labor read against sales. Fork shows where the day leaks time and money.'
+  'Run a tighter operation with checklists on the shifts that do them, temperature and waste logs, to-dos, stock counts that feed orders, and labor read against sales. Fork shows where the day leaks time and money.'
 
 export const metadata: Metadata = {
   title: 'Restaurant Labor & Food Cost Control Software: SOPs, Stock Counts, Labor vs. Sales | Fork',
@@ -21,30 +21,29 @@ export const metadata: Metadata = {
 
 const stats = [
   { value: '25%', label: 'Less food waste', detail: 'Teams that log waste on every shift cut losses within the first month' },
-  { value: '3×', label: 'Faster equipment fixes', detail: 'Issues raised from a routine get resolved faster than verbal reports' },
   { value: '40 min', label: 'Saved per manager per day', detail: 'Checklists, counts and orders on a phone replace walkthroughs and paper' },
 ]
 
 const benefits = [
   {
     icon: <ClipboardCheck className="h-5 w-5" />,
-    title: 'SOPs for every shift',
-    desc: 'Opening and closing checklists that start when the shift does, with photos and counts where they matter. Managers see what was done, what was skipped and how late.',
+    title: 'Checklists on every shift',
+    desc: 'Opening and closing checklists that go on the shifts that do them, with photos and counts where they matter. The last one out is asked about steps left, and managers see what was done, what was skipped and how late.',
   },
   {
     icon: <Thermometer className="h-5 w-5" />,
     title: 'Temperature and food safety logs',
-    desc: 'Daily checks per fridge and freezer, started from a QR code on the door. Out of range fails the run, schedules a recheck and blocks completion until a corrective action is recorded.',
+    desc: 'A reading per fridge and freezer in a logbook on the shift, each with its safe range. Out of range fails the entry, schedules a recheck and blocks completion until a corrective action is recorded.',
   },
   {
     icon: <Trash2 className="h-5 w-5" />,
     title: 'Waste logged in seconds',
-    desc: 'Item, quantity, reason. Cost comes from the supply product, and the waste report shows where it goes by location, item and reason.',
+    desc: 'Item, quantity, reason. The waste logbook\'s Summary shows what was thrown away, why and what it cost, by location.',
   },
   {
-    icon: <Wrench className="h-5 w-5" />,
-    title: 'Equipment care routines',
-    desc: 'Machines are items with a serial number and a photo. Daily cleans and weekly inspections run on a schedule; "out of service" raises an issue with the history attached.',
+    icon: <ListTodo className="h-5 w-5" />,
+    title: 'To-dos and repair requests',
+    desc: 'One-off jobs are to-dos, given to a person or a shift and ticked off in their list. A broken machine is a repair request that moves from reported to fixed, with the cost.',
   },
   {
     icon: <Package className="h-5 w-5" />,
@@ -60,7 +59,6 @@ const benefits = [
 
 const savingsBreakdown = [
   { category: 'Waste reduction', annual: '$3,600', detail: '25% less food waste at an average location' },
-  { category: 'Equipment care', annual: '$2,100', detail: 'Fewer emergency repairs, fewer repeat issues' },
   { category: 'Labor optimization', annual: '$5,400', detail: 'Fewer overtime hours, better-staffed slow hours' },
   { category: 'Manager time', annual: '$4,800', detail: '40 min a day × 250 working days' },
 ]
@@ -75,7 +73,7 @@ export default function OperationalEfficiencyPage() {
         secondaryHref={DEMO_PATH}
         secondaryLabel={CTA_DEMO}
         aside={
-          <Window title="Fork · SOPs · Opening checklist">
+          <Window title="Fork · Checklists · Opening checklist">
             <SopsPreview />
           </Window>
         }
@@ -134,7 +132,7 @@ export default function OperationalEfficiencyPage() {
             <div>
               <SectionHeading title="See the hours that lose money" lede="Connect Square and Fork lines labor cost up against sales by hour, day and location. Sunday ran 34% labor? Now you know which two shifts to move." />
               <ul className="mt-6 space-y-2.5">
-                {['Sales vs. labor with Square sales synced every 20 minutes', 'Scheduled vs. actual hours, hourly labor cost, employee hours', 'SOP reports: what was missed, waste, cash movement, expenses', 'Purchases and product usage by vendor and location'].map((b) => (
+                {['Sales vs. labor with Square sales synced every 20 minutes', 'Scheduled vs. actual hours, hourly labor cost, employee hours', 'A Summary on every checklist and logbook: missed, waste, cash', 'Purchases and product usage by vendor and location'].map((b) => (
                   <li key={b} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-forest-500" />
                     <span className="text-[15px] text-warm-700">{b}</span>
@@ -175,7 +173,7 @@ export default function OperationalEfficiencyPage() {
                 <div>
                   <div className="text-[13px] font-medium uppercase tracking-wider text-warm-400">Total estimated savings</div>
                   <div className="text-3xl font-semibold tracking-tight text-warm-950 md:text-4xl">
-                    $15,900<span className="text-base font-normal text-warm-500">/year per location</span>
+                    $13,800<span className="text-base font-normal text-warm-500">/year per location</span>
                   </div>
                 </div>
                 <Link href={REGISTER_URL} target="_blank">
@@ -208,7 +206,7 @@ export default function OperationalEfficiencyPage() {
         </div>
       </section>
 
-      <CtaSection title="Stop losing money to invisible costs" lede="Start on Free with your vendors and stock. Add SOPs and labor reports when you want the full picture." />
+      <CtaSection title="Stop losing money to invisible costs" lede="Start on Free with your vendors and stock. Add checklists and labor reports when you want the full picture." />
     </main>
   )
 }

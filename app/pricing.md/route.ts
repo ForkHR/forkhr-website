@@ -35,7 +35,7 @@ const build = () => {
 
   return `# Fork Pricing
 
-Fork is one app for running an hourly-staff business: schedules, timecards and chat for the team; SOPs, a feed and learning that keep every shift consistent; orders to vendors and invoices to customers, even when they are not on Fork.
+Fork is one app for running an hourly-staff business: schedules, timecards and chat for the team; checklists, to-dos, a feed and learning that keep every shift consistent; orders to vendors and invoices to customers, even when they are not on Fork.
 
 Ordering and selling are free. Team tools are priced per location, with unlimited employees. Every paid plan comes with a ${GUARANTEE_DAYS}-day money-back guarantee. All prices are in USD.
 
@@ -55,7 +55,7 @@ ${included}
 
 ${features}
 
-Reports unlock one by one: labor and purchasing reports on Essential, attendance and SOP reports on Premium. Vendor and customer chat is free on every plan.
+Reports unlock one by one: labor and purchasing reports on Essential, attendance reports on Premium. Vendor and customer chat is free on every plan.
 
 ## Billing
 

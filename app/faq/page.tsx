@@ -22,7 +22,7 @@ const faqCategories = [
     faqs: [
       {
         q: 'What is Fork?',
-        a: 'Fork is one app for running an hourly-staff business: schedules, timecards and chat for the team; SOPs, a feed and learning that keep every shift consistent; and orders to your vendors and invoices to your customers, even when they are not on Fork. It is used by coffee shops, bakeries, restaurants, food distributors, retail, gyms and franchises.',
+        a: 'Fork is one app for running an hourly-staff business: schedules, timecards and chat for the team; checklists, to-dos, a feed and learning that keep every shift consistent; and orders to your vendors and invoices to your customers, even when they are not on Fork. It is used by coffee shops, bakeries, restaurants, food distributors, retail, gyms and franchises.',
       },
       {
         q: 'Who is Fork built for?',
@@ -85,19 +85,23 @@ const faqCategories = [
     ],
   },
   {
-    title: 'SOPs, feed, learning & reviews',
+    title: 'Checklists, feed, learning & reviews',
     faqs: [
       {
         q: 'What are SOPs in Fork?',
-        a: 'Boards, procedures and runs. A board holds a status flow and, optionally, the things it is about (fridges, machines, products). A procedure is the checklist or log with its steps and triggers. A run is one execution on a phone, with photos, temperatures, signatures and timestamps.',
+        a: 'Operations: checklists, to-dos, logbooks and workflows. A checklist is the same steps every shift (opening, closing, the daily clean): put it on the shifts that do it and whoever works them ticks it off under their shift, one entry a shop a day. A to-do is one task for one person, kept in a list. A logbook records what happened: temperatures, waste, a cash closeout. A workflow moves through stages: repair requests, incidents, expenses. Every entry keeps its photos, readings, signatures and who did each step.',
+      },
+      {
+        q: 'What is the difference between a checklist and a to-do?',
+        a: 'A checklist comes back: it starts fresh every shift that carries it. A to-do happens once: one task for one person, due by a day and a time, and it stays ticked in its list once done. Both can go on a shift.',
       },
       {
         q: 'Where did waste control, maintenance logs and incident reports go?',
-        a: 'They are SOP boards now: a waste log, an equipment care board and an incident tracker. They share steps, triggers, photos and reports with every other procedure. Old links redirect to the SOPs page.',
+        a: "They are part of Operations now. Waste is a logbook. A machine's care is a checklist on the shift that does it, and a breakdown is a repair request. Incidents are a workflow. Old links redirect to the checklists page.",
       },
       {
         q: 'What is the feed?',
-        a: 'The home tab on every phone. Announcements with confirmations and read receipts, recognitions with badges, and surveys, all with reactions and comments. You can attach files, links, an SOP or a shift to a post.',
+        a: 'The home tab on every phone. Announcements with confirmations and read receipts, recognitions with badges, and surveys, all with reactions and comments. You can attach files, links or a recipe to a post.',
       },
       {
         q: 'Can I assign training courses and policies?',
@@ -105,7 +109,7 @@ const faqCategories = [
       },
       {
         q: 'Does Fork do performance reviews?',
-        a: "Yes, on Pro and Premium. 90-day and anniversary reviews open on their own, and the manager writes each one beside the person's record of shifts, punctuality, tasks, SOP runs and training. Approved raises go on the pay rate; check-ins, goals, teammate and anonymous manager feedback are included, and improvement plans are on Premium.",
+        a: "Yes, on Pro and Premium. 90-day and anniversary reviews open on their own, and the manager writes each one beside the person's record of shifts, punctuality, shift work, checklists and training. Approved raises go on the pay rate; check-ins, goals, teammate and anonymous manager feedback are included, and improvement plans are on Premium.",
       },
     ],
   },
@@ -130,7 +134,7 @@ const faqCategories = [
       },
       {
         q: 'What about stock counts?',
-        a: 'Count lists per location with a par level on each item. Shortfalls become a suggested order for the right vendor. Stock counts are part of Essential and up.',
+        a: 'Count lists with a par level on each item, per location. Put a count list on the closing shift and it is due that day. Shortfalls become a suggested order for the right vendor. Stock counts are part of Essential and up.',
       },
     ],
   },

@@ -22,7 +22,7 @@ export default function PerformanceSpotlight({ id = 'performance' }: { id?: stri
       phone={<ReviewPhonePreview />}
       points={[
         { icon: <Repeat className="h-4 w-4" />, title: 'Starts on its own', desc: '90-day and anniversary reviews open themselves and chase whoever is late.' },
-        { icon: <CalendarCheck className="h-4 w-4" />, title: 'Written from the record', desc: 'Attendance, shift flags, tasks, SOPs and training beside every question.' },
+        { icon: <CalendarCheck className="h-4 w-4" />, title: 'Written from the record', desc: 'Attendance, shift flags, shift work, SOPs and training beside every question.' },
         { icon: <Wallet className="h-4 w-4" />, title: 'From review to paycheck', desc: 'An approved raise lands on the pay rate from its start date.' },
         { icon: <Users className="h-4 w-4" />, title: 'Feedback that is safe to give', desc: 'Up to eight teammates, and anonymous feedback on managers.' },
       ]}
