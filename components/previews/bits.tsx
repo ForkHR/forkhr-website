@@ -7,12 +7,15 @@ import { cn } from '@/lib/utils'
  * events and are hidden from assistive tech (the surrounding copy says what is shown).
  */
 
+/**
+ * The frame round a demo: the app's screen as a white card on a soft mat (2026-12-07: the fake
+ * browser bar with its three dots, title and "SAMPLE DATA" tag was part of what read as cheap; the
+ * demo draws the app's own header instead). `title` and `badge` are kept for callers and not drawn.
+ */
 export function Window({
-  title,
   children,
   className,
   mat = true,
-  badge = 'Sample data',
   tone = 'light',
 }: {
   title: string
@@ -25,28 +28,15 @@ export function Window({
   return (
     <div
       className={cn(
-        mat && (tone === 'dark' ? 'pv-mat rounded-2xl bg-white/4 p-3 sm:p-5 border border-white/10' : 'pv-mat rounded-2xl bg-warm-100/80 p-3 sm:p-5 border border-warm-200/70'),
+        mat && (tone === 'dark' ? 'pv-mat rounded-[28px] border border-white/10 bg-white/4 p-2' : 'pv-mat rounded-[28px] border border-warm-200/70 bg-warm-100/80 p-2'),
         className,
       )}
     >
       {/* pv-mat / pv-window: restyled inside .on-gradient (globals.css) */}
       <div
         aria-hidden="true"
-        className="pv-window @container pointer-events-none select-none overflow-hidden rounded-xl border border-warm-200 bg-white text-warm-950 shadow-[0_24px_60px_-28px_rgba(9,9,11,0.35)]"
+        className="pv-window @container pointer-events-none relative select-none overflow-hidden rounded-[22px] bg-white text-warm-950 shadow-[0_40px_80px_-48px_rgba(27,26,25,0.55),0_0_0_1px_rgba(27,26,25,0.06)]"
       >
-        <div className="flex items-center gap-2 border-b border-warm-100 bg-white px-3 py-2">
-          <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-warm-200" />
-            <span className="h-2.5 w-2.5 rounded-full bg-warm-200" />
-            <span className="h-2.5 w-2.5 rounded-full bg-warm-200" />
-          </div>
-          <div className="flex-1 truncate text-center text-[11px] font-medium text-warm-400">{title}</div>
-          {badge ? (
-            <span className="rounded bg-warm-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-warm-400">{badge}</span>
-          ) : (
-            <span className="w-14" />
-          )}
-        </div>
         {children}
       </div>
     </div>

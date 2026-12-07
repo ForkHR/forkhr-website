@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/navigation/Header";
 import Footer from "@/components/navigation/Footer";
+import PromoBar from "@/components/marketing/campaign/PromoBar";
 import { SITE_DESCRIPTION } from "@/lib/site";
 
 // The app's own typeface (frontend/src/index.css in the app repo), so the site reads as the
@@ -87,6 +88,7 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebSite) }}
           />
           <div className="relative z-10 flex min-h-screen flex-col">
+            <PromoBar />
             <Header />
             <div className="flex-1">
               {children}

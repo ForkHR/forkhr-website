@@ -47,7 +47,6 @@ export type PreviewKey =
   | 'surpriseBags'
   | 'sauce'
   | 'sauceChat'
-  | 'calendar'
 
 export type SolutionFeature = {
   title: string

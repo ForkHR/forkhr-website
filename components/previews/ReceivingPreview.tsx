@@ -1,89 +1,169 @@
 'use client'
 
-import { Mail } from 'lucide-react'
+import { Camera, Check, ChevronLeft, Flag, Mail } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Pill } from './bits'
-import { useInView, useSequence } from './useSequence'
+import { Press, ProductTile, usePlayed, type Art } from './played'
 
-// Checking a delivery in at the back door, on a phone: the app's "Receive order" screen. Each
-// line shows "Receiving: x / y" (green once it is all there, orange while short) and an issue
-// from the "Flag issue" sheet: its type and what the café asks for (constants/orderIssues.js:
-// Short quantity, Received additional quantity, Damaged; Credit, Keep it — bill me). Then the
-// pending credit, the "Email {vendor} about the discrepancies" switch and "Submit receipt"; a
-// vendor not on Fork gets the issues as a reply to the order email, and the order reads
-// "Partially delivered".
-type Line = { name: string; ordered: number; got: number; issue?: { type: string; ask: string; credit?: number } }
+/*
+ * Checking a delivery in at the back door, on a phone, played (2026-12-07, the owner: the demos "look
+ * cheap and poor quality"). The app's Receive order screen for Bluebird Dairy's order #1049: a line per
+ * item with what came against what was ordered, and a flag on each line for what went wrong.
+ *   1–3  a tap on the eggs' flag opens the issue sheet: Damaged, one case, a photo, and what the café
+ *        wants (Credit); Add issue
+ *   4    the line says it, and the foot counts it with the pending credit
+ *   5–6  Submit receipt: Bluebird isn't on Fork, so the issue goes to them as an email
+ * The app's words (the phone's constants/orderIssues.js): Short quantity, Damaged, Spoiled, Wrong item;
+ * for damaged goods Credit, Return or Refund; the "Email {vendor} about the discrepancies" switch and
+ * Submit receipt. Taps are a finger's, so there is no pointer, only the press.
+ */
+
+type Line = { id: string; art: Art; name: string; ordered: number; unit: string }
 const LINES: Line[] = [
-  { name: 'Whole milk, gal', ordered: 18, got: 18 },
-  { name: 'Butter, 36 lb case', ordered: 3, got: 2, issue: { type: 'Short quantity', ask: 'Credit', credit: 98 } },
-  { name: 'Heavy cream, qt', ordered: 12, got: 13, issue: { type: 'Received additional quantity', ask: 'Keep it — bill me' } },
-  { name: 'Eggs, 15 doz case', ordered: 2, got: 2, issue: { type: 'Damaged', ask: 'Credit', credit: 38.5 } },
+  { id: 'whole', art: 'glass_of_milk', name: 'Whole milk', ordered: 8, unit: 'gallons' },
+  { id: 'oat', art: 'milk_carton', name: 'Oat milk', ordered: 2, unit: 'cases' },
+  { id: 'eggs', art: 'egg', name: 'Eggs', ordered: 1, unit: 'case, 15 dozen' },
+  { id: 'butter', art: 'butter', name: 'Butter', ordered: 1, unit: 'case, 36 lb' },
 ]
+const KINDS = ['Short quantity', 'Damaged', 'Spoiled', 'Wrong item']
+// What a damaged line may ask for (resolutionOptionsFor: no "Keep it — bill me" for damaged goods)
+const ASKS = ['Credit', 'Return', 'Refund']
+
+const STEPS = 6
+const DELAYS = [1100, 1200, 1200, 900, 1400, 1100]
 
 export default function ReceivingPreview({ className }: { className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>()
-  // 1–4 count each line in · 5 tap Submit receipt · 6 submitted
-  const step = useSequence(6, { inView, ms: [600, 900, 900, 1000, 1000, 800], holdMs: 3400 })
-  const counted = Math.min(LINES.length, step)
-  const flagged = LINES.filter((l, i) => l.issue && counted > i)
-  const credit = flagged.reduce((sum, l) => sum + (l.issue?.credit || 0), 0)
+  const { ref, step, animate } = usePlayed(STEPS, { ms: DELAYS, holdMs: 2600 })
+
+  const sheet = animate && step >= 1 && step <= 3
+  const damaged = step >= 2
+  const flagged = step >= 4
   const sent = step >= 6
 
   return (
-    <div ref={ref} className={cn('px-3 pb-4 pt-1 text-warm-950', className)}>
-      <div className="flex items-center justify-between pb-2">
-        <span className="text-[12px] font-semibold">Receive order</span>
-        <Pill tone="brand" className={cn('transition-opacity', sent ? 'opacity-100' : 'opacity-0')}>
-          Partially delivered
-        </Pill>
+    <div ref={ref} className={cn('relative h-[492px] text-warm-950', className)}>
+      <div className="px-4 pt-1">
+        <div className="flex items-center gap-1.5">
+          <ChevronLeft className="-ml-1 h-5 w-5 text-warm-500" />
+          <span className="text-[17px] font-semibold">Receive order</span>
+        </div>
+        <div className="mt-0.5 truncate text-[12.5px] text-warm-500">Bluebird Dairy · #1049 · Thu 6:30 AM</div>
       </div>
-      <div className="text-[10.5px] text-warm-500">Bluebird Dairy · delivered Thu 6:30 AM</div>
 
-      <div className="mt-2.5 divide-y divide-warm-100 rounded-xl ring-1 ring-warm-100">
-        {LINES.map((l, i) => {
-          const on = counted > i
-          const full = l.got >= l.ordered
+      {/* A new delivery each loop: the lines and the foot come in fresh */}
+      <div key={step === 0 ? 'fresh' : 'checked'} className={cn(animate && step === 0 && 'pv-fade-in')}>
+      <div className="mt-3 border-t border-warm-100">
+        {LINES.map((l) => {
+          const issue = l.id === 'eggs' && flagged
           return (
-            <div key={l.name} className="px-2.5 py-2">
-              <div className="truncate text-[11px] font-medium">{l.name}</div>
-              <div className={cn('pv-swap mt-0.5 text-[10.5px] font-semibold tabular-nums', !on ? 'text-warm-300' : full ? 'text-ok-600' : 'text-warn-600')}>
-                Receiving: {on ? l.got : '–'} / {l.ordered}
-              </div>
-              {l.issue && (
-                <div data-on={on} className="pv-item mt-1 truncate text-[9.5px] text-warn-700">
-                  <span className="font-semibold">{l.issue.type}</span> · {l.issue.ask}
-                </div>
-              )}
+            <div key={l.id} className={cn('flex items-center gap-2.5 border-b border-warm-100 px-4 py-2.5 transition-colors duration-300', issue && 'bg-warn-50/60')}>
+              <ProductTile art={l.art} size={36} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[13.5px] font-semibold">{l.name}</span>
+                {issue ? (
+                  <span className="pv-fade-in block truncate text-[12px] font-medium text-warn-700">Damaged · Credit</span>
+                ) : (
+                  <span className="block truncate text-[12px] text-warm-500">
+                    {l.ordered} {l.unit}
+                  </span>
+                )}
+              </span>
+              <span className={cn('inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-[12.5px] font-semibold tabular-nums', issue ? 'bg-warn-100 text-warn-700' : 'bg-ok-50 text-ok-700')}>
+                {!issue && <Check className="h-3.5 w-3.5" strokeWidth={2.6} />}
+                {l.ordered}/{l.ordered}
+              </span>
+              <span className={cn('relative -mr-1.5 inline-flex h-8 w-7 shrink-0 items-center justify-center rounded-full', issue ? 'text-warn-600' : 'text-warm-400')}>
+                <Flag className={cn('h-4 w-4', issue && 'fill-current')} />
+                <Press on={animate && l.id === 'eggs' && step === 1} delay={250} />
+              </span>
             </div>
           )
         })}
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] text-warm-500">
-        <span>{flagged.length ? `${flagged.length} item${flagged.length === 1 ? '' : 's'} flagged with issues` : 'No issues'}</span>
-        <span className="tabular-nums">{credit ? <>Pending credit <span className="font-semibold text-warm-950">-${credit.toFixed(2)}</span></> : null}</span>
-      </div>
-
-      <div data-on={step >= 4} className="pv-item mt-2.5">
-        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg bg-warm-50 px-2.5 py-1.5 text-[9.5px] text-warm-600 ring-1 ring-warm-100">
-          <span className="truncate">Email Bluebird Dairy about the discrepancies</span>
-          <span className="relative h-3.5 w-6 shrink-0 rounded-full bg-ok-500">
-            <span className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full bg-white" />
+      {/* The foot: what was flagged, the email switch, Submit receipt */}
+      <div className="px-4 pt-3">
+        <div className="flex items-baseline justify-between gap-2 text-[12.5px]">
+          <span className="text-warm-500">{flagged ? '1 item flagged' : 'No issues'}</span>
+          {flagged && (
+            <span className="pv-fade-in tabular-nums text-warm-500">
+              Pending credit <span className="font-semibold text-warm-950">−$41.25</span>
+            </span>
+          )}
+        </div>
+        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-warm-50 px-3 py-2.5 ring-1 ring-warm-100">
+          <span className="min-w-0 text-[12.5px] leading-snug text-warm-700">Email Bluebird Dairy about the discrepancies</span>
+          <span className={cn('relative h-[22px] w-[38px] shrink-0 rounded-full transition-colors duration-300', flagged ? 'bg-ok-500' : 'bg-warm-300')}>
+            <span className={cn('absolute top-[3px] h-4 w-4 rounded-full bg-white shadow transition-[left] duration-300', flagged ? 'left-[19px]' : 'left-[3px]')} />
           </span>
         </div>
         <div
           className={cn(
-            'flex h-8 items-center justify-center gap-1.5 rounded-full text-[11px] font-semibold transition-all duration-300',
-            sent ? 'bg-ok-50 text-ok-700' : step >= 5 ? 'scale-95 bg-warm-700 text-white' : 'bg-warm-950 text-white',
+            'relative mt-2.5 flex h-11 items-center justify-center gap-1.5 rounded-full text-[14px] font-semibold transition-colors duration-300',
+            sent ? 'bg-ok-50 text-ok-700' : 'bg-warm-950 text-white',
           )}
         >
           {sent ? (
-            <>
-              <Mail className="h-3.5 w-3.5" /> Emailed to Bluebird Dairy
-            </>
+            <span key="sent" className="pv-fade-in inline-flex items-center gap-1.5">
+              <Mail className="h-4 w-4" /> Emailed to Bluebird Dairy
+            </span>
           ) : (
             'Submit receipt'
           )}
+          <Press on={animate && step === 5} delay={500} />
+        </div>
+      </div>
+      </div>
+
+      {/* The issue sheet */}
+      <div className={cn('pointer-events-none absolute inset-0 z-10 bg-warm-950/30 transition-opacity duration-300', sheet ? 'opacity-100' : 'opacity-0')} />
+      <div
+        className={cn(
+          'pointer-events-none absolute inset-x-0 bottom-0 z-20 rounded-t-[22px] bg-white px-4 pb-9 pt-2.5 shadow-[0_-18px_40px_-20px_rgba(27,26,25,0.5)] transition-transform duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)]',
+          sheet ? 'translate-y-0' : 'translate-y-full',
+        )}
+      >
+        <span className="mx-auto block h-1 w-9 rounded-full bg-warm-200" />
+        <div className="mt-2.5 flex items-center gap-2.5">
+          <ProductTile art="egg" size={32} />
+          <span className="min-w-0">
+            <span className="block truncate text-[14.5px] font-semibold">Eggs · 1 case, 15 dozen</span>
+            <span className="block text-[12px] text-warm-500">What went wrong?</span>
+          </span>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {KINDS.map((k) => {
+            const on = k === 'Damaged' && damaged
+            return (
+              <span key={k} className={cn('relative inline-flex h-8 items-center rounded-full border px-3 text-[12.5px] font-medium transition-colors duration-200', on ? 'border-warm-950 bg-warm-950 text-white' : 'border-warm-200 text-warm-700')}>
+                {k}
+                <Press on={animate && k === 'Damaged' && step === 2} delay={200} />
+              </span>
+            )
+          })}
+        </div>
+        <div className={cn('transition-opacity duration-300', damaged ? 'opacity-100' : 'opacity-40')}>
+          <div className="mt-3 flex items-center gap-2.5">
+            <span className="text-[12.5px] text-warm-500">How many</span>
+            <span className="rounded-full bg-warm-100 px-2.5 py-1 text-[12.5px] font-semibold">1 case</span>
+            <span className="ml-auto inline-flex items-center gap-1.5 text-[12.5px] text-warm-500">
+              <span className="relative inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-[10px] bg-warn-50">
+                {damaged ? <ProductTile art="egg" size={36} tint="#FDECC8" className="rotate-12" /> : <Camera className="h-4 w-4" />}
+              </span>
+              Photo
+            </span>
+          </div>
+          <div className="mt-3 text-[12.5px] text-warm-500">What you want</div>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {ASKS.map((a, i) => (
+              <span key={a} className={cn('inline-flex h-8 items-center rounded-full border px-3 text-[12.5px] font-medium', i === 0 ? 'border-warm-950 bg-warm-950 text-white' : 'border-warm-200 text-warm-700')}>
+                {a}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="relative mt-3.5 flex h-11 items-center justify-center rounded-full bg-warm-950 text-[14px] font-semibold text-white">
+          Add issue
+          <Press on={animate && step === 3} delay={300} />
         </div>
       </div>
     </div>

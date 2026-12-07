@@ -214,7 +214,11 @@ const Header = () => {
   )
 
   return (
-    <header className={cn('fixed top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b transition-colors duration-200', isScrolled ? 'border-warm-200' : 'border-transparent')}>
+    <header
+      // --promo-top: the campaign bar's height while it is above the header (components/marketing/campaign/PromoBar.tsx), else 0
+      style={{ top: 'var(--promo-top, 0px)' }}
+      className={cn('fixed z-50 w-full bg-white/90 backdrop-blur-md border-b transition-colors duration-200', isScrolled ? 'border-warm-200' : 'border-transparent')}
+    >
       <div className={cn('mx-auto px-4 md:px-6', fullWidth ? 'lg:px-8' : 'max-w-6xl')}>
         <div className="flex h-16 items-center">
           <Link href="/" className="mr-8 flex items-center text-warm-950" aria-label="Fork home">
