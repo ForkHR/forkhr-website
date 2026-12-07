@@ -1,35 +1,34 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, LockKeyhole, Mail, Monitor, MousePointerClick, ShieldCheck, Smartphone, Store, Landmark, Users } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import Backdrop from '@/components/visual/Backdrop'
-import GradientStage from '@/components/visual/GradientStage'
+import { ArrowRight, ArrowLeftRight, BarChart3, ClipboardCheck, Copy, LayoutTemplate, LockKeyhole, Move, MousePointerClick, PencilLine, ShieldCheck, Truck, Users } from 'lucide-react'
 import SectionHeading from '@/components/marketing/SectionHeading'
-import Segments from '@/components/marketing/Segments'
 import PricingTeaser from '@/components/marketing/PricingTeaser'
 import CtaSection from '@/components/marketing/CtaSection'
-import DayTimeline, { type DayStop } from '@/components/marketing/DayTimeline'
-import ProductSuite from '@/components/marketing/ProductSuite'
-import CalendarDay from '@/components/marketing/CalendarDay'
-import SauceTasks from '@/components/marketing/SauceTasks'
 import FeatureGrid from '@/components/marketing/FeatureGrid'
-import StoreBadges from '@/components/marketing/StoreBadges'
-import { Phone, SauceChatPreview, SchedulePreview, SopsPreview, VendorChatPreview } from '@/components/previews'
-import { SauceMark } from '@/components/previews/sauceBits'
-import { CTA_DEMO, CTA_PRIMARY, DEMO_PATH, REGISTER_URL } from '@/lib/site'
+import HomeHero from '@/components/marketing/home/HomeHero'
+import PeopleSteps from '@/components/marketing/home/PeopleSteps'
+import WeekBuilder from '@/components/marketing/home/WeekBuilder'
+import FeedAndChat from '@/components/marketing/home/FeedAndChat'
+import VendorTrio from '@/components/marketing/home/VendorTrio'
+import SauceVsClicks, { SAUCE_ASKS } from '@/components/marketing/home/SauceVsClicks'
+import OneApp from '@/components/marketing/home/OneApp'
+import CampaignBanner from '@/components/marketing/campaign/CampaignBanner'
 
 /*
- * The home page, for cafés, led by Sauce (2026-11-23, the owner picked hero "E" of the sketches on
- * https://claude.ai/artifact/XQqaJTdSdXuBKbepuVfMud and asked for the rest of the site to follow).
- * The story in order: you ask Sauce (the hero, then what it can do and why it is safe), it lands on
- * the calendar and the team hears in the chat, a day at a café, everything behind it, pricing.
- * Not here any more, on purpose: the wholesale and service-call spotlights (For suppliers has them),
- * the new-hire story (the Hiring page), the old assistant band, and the "10 hrs/wk" figures, which no
- * source backed.
+ * The home page, "Hire. Train. Schedule. Grow." (2026-12-07: the owner picked "A, take two" and the
+ * page under it from the sketches on https://claude.ai/artifact/XQqaJTdSdXuBKbepuVfMud, round five).
+ * The story in the order the owner tells it: the people, hire to grow (the hero and the five parts),
+ * the week (the schedule), the team talking (feed and chat), the vendors, then Sauce on top of all of
+ * it, "one app instead of nine", pricing.
+ *
+ * Gone on purpose, do not bring back: "The café app you can talk to." (it said you could talk to it,
+ * not what it does), "One sentence instead of five screens" (now the Sauce section, with the screens
+ * drawn), "It lands where everyone looks" and its calendar (the web app has no Calendar page since
+ * 2026-12-06), the café's day timeline, the product suite and the setup steps.
  */
-const TITLE = 'Fork — The café app you can talk to'
+const TITLE = 'Fork — Hire, train, schedule and grow your team in one app'
 const DESCRIPTION =
-  'Fork runs your café: schedules and timecards, checklists, vendor orders, the team chat and one calendar for all of it. Ask Sauce, its AI assistant, and it gets the shift, the order or the write-up ready for you to confirm.'
+  'Fork is the team app for cafés, restaurants and shops: hiring and paperwork, training, schedules and the time clock, reviews and write-ups, the team feed and chat, and free ordering from your vendors. Sauce, the AI assistant, does any of it when you ask.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -39,188 +38,136 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/og-image.png'] },
 }
 
-// One Tuesday at a café, in the order it happens. Times match the demos (the 6:58 punch on the
-// timecards demo, the 8:12 → 8:19 dairy thread).
-const day: DayStop[] = [
-  { kind: 'moment', time: '6:58 AM', app: 'Timecards', where: 'Main St', text: 'Maya Chen clocked in on the counter tablet.', tag: 'On time', tone: 'ok' },
-  {
-    kind: 'feature',
-    time: '7:00 AM',
-    plan: 'premium',
-    title: 'The opening checklist comes with the shift',
-    lede: "Alarm, walk-in temperature, a photo of the line, the float. Under the opener's shift on their phone, the same way every morning.",
-    bullets: ['Put on the opening shifts once, through the template', 'A failed check schedules a recheck', 'Steps left? Asked before clocking out'],
-    preview: <SopsPreview />,
-    previewTitle: 'Fork · Checklists · Opening checklist',
-    frame: 'phone',
-    href: '/sops',
-    hrefLabel: 'Explore checklists',
-  },
-  {
-    kind: 'feature',
-    time: '8:12 AM',
-    plan: 'free',
-    title: 'Six more gallons of milk, sorted in seven minutes',
-    lede: "One chat per vendor, next to its orders. Bluebird isn't on Fork, so the message went out as an email and their reply came back here.",
-    bullets: ['One-time and standing orders', 'Receive, log issues, request credits', 'Free, with unlimited vendors'],
-    preview: <VendorChatPreview />,
-    previewTitle: 'Fork · Chat · Bluebird Dairy',
-    href: '/supply',
-    hrefLabel: 'Explore supply',
-  },
-  { kind: 'moment', time: '11:40 AM', app: 'Feed', where: 'All locations', text: '12 of 14 people confirmed they read the new closing procedure.', tag: '12 of 14', tone: 'brand' },
-  { kind: 'moment', time: '12:30 PM', app: 'Sauce', where: 'Main St', text: 'Maya is sick tomorrow. One message to Sauce, one tap, and Luis has the opening shift.', tag: 'Saved', tone: 'ok' },
-  { kind: 'moment', time: '2:00 PM', app: 'Reminders', where: 'Main St', text: 'Jordan Lee got Shift in 1 hour for the 3:00 PM close. Nobody had to text.', tag: 'Sent', tone: 'neutral' },
-  { kind: 'moment', time: '3:05 PM', app: 'Schedule', where: 'Main St', text: "Luis traded Saturday's close with Priya. Approved in one tap.", tag: 'Approved', tone: 'ok' },
-  {
-    kind: 'feature',
-    time: '4:10 PM',
-    plan: 'essential',
-    title: 'Next week, published before the dinner rush',
-    lede: 'Drag shifts onto the week and watch labor cost as you go. Publish once and every phone gets it.',
-    bullets: ['Open shifts, trades and availability', 'Kiosk, phone or GPS clock-in', 'Labor cost against Square sales'],
-    preview: <SchedulePreview />,
-    previewTitle: 'Fork · Schedule · Main St',
-    href: '/products#schedule',
-    hrefLabel: 'See scheduling',
-  },
-  { kind: 'moment', time: '5:12 PM', app: 'Surprise bags', where: 'Main St', text: 'Sam showed the code K7RT and took home the two pastry bags reserved at 2:18.', tag: 'Picked up', tone: 'ok' },
-  { kind: 'moment', time: '10:12 PM', app: 'Checklists', where: 'Main St', text: 'Closing checklist done before anyone clocked out. The till matches.', tag: 'Done', tone: 'ok' },
+const schedulePoints = [
+  { icon: <Move className="h-5 w-5" />, title: 'Drag and drop', desc: 'Move one shift or a whole selection, to another day or another person.' },
+  { icon: <LayoutTemplate className="h-5 w-5" />, title: 'Templates and auto-schedule', desc: 'Drop a template on a week, or let it build the weeks ahead by itself.' },
+  { icon: <Copy className="h-5 w-5" />, title: 'Copy and paste', desc: 'Copy a day, a row or a week and paste it where you’re looking.' },
+  { icon: <PencilLine className="h-5 w-5" />, title: 'Bulk edit', desc: 'Change hours, position, notes or people on every picked shift at once.' },
+  { icon: <ClipboardCheck className="h-5 w-5" />, title: 'Work on the shift', desc: 'Checklists, stock counts, logbooks and to-dos go with the shift.' },
+  { icon: <Truck className="h-5 w-5" />, title: 'Deliveries on the day', desc: 'Each vendor’s picture on the day its order arrives.' },
+  { icon: <ArrowLeftRight className="h-5 w-5" />, title: 'Trades, open shifts, time off', desc: 'Every request in one panel, with who’s available.' },
+  { icon: <BarChart3 className="h-5 w-5" />, title: 'Labor against sales', desc: 'What the week costs as you build it, beside your Square sales.' },
 ]
 
 const trust = [
-  { icon: <MousePointerClick className="h-5 w-5" />, title: 'Nothing happens until you confirm', desc: 'Sauce gets it ready on a card. Only your tap places the order or saves the shift.' },
+  { icon: <MousePointerClick className="h-5 w-5" />, title: 'Nothing happens until you tap', desc: 'Sauce gets it ready on a card. Only your tap saves the shift or places the order.' },
   { icon: <Users className="h-5 w-5" />, title: 'It follows each person’s job', desc: 'A barista can ask for time off. Only a manager can move someone’s shift.' },
-  { icon: <LockKeyhole className="h-5 w-5" />, title: 'Only your café’s data', desc: 'It reads what the person asking could open themselves, and nothing from anyone else.' },
-  { icon: <ShieldCheck className="h-5 w-5" />, title: 'Drafts stay drafts', desc: 'Shifts, write-ups and policies it writes are drafts until you publish them.' },
-]
-
-const integrations = [
-  { icon: <Store className="h-5 w-5" />, title: 'Square', desc: 'Sales synced every 20 minutes' },
-  { icon: <Landmark className="h-5 w-5" />, title: 'Stripe', desc: 'Card and bank payments, paid out to you' },
-  { icon: <Mail className="h-5 w-5" />, title: 'Email', desc: 'Vendors reply from their inbox' },
-  { icon: <Smartphone className="h-5 w-5" />, title: 'iOS & Android', desc: 'The team on their own phones' },
-  { icon: <Monitor className="h-5 w-5" />, title: 'Web & kiosk', desc: 'Any browser. Any tablet as the clock' },
-]
-
-const steps = [
-  { step: '01', title: 'Add your shops and vendors', description: 'Import from a spreadsheet. Ordering from vendors is free from day one.' },
-  { step: '02', title: 'Invite the team', description: 'They install the app. The first schedule lands on their phones.' },
-  { step: '03', title: 'Start asking Sauce', description: 'Shifts, orders, write-ups, time off. Turn on checklists from templates when you are ready.' },
+  { icon: <LockKeyhole className="h-5 w-5" />, title: 'Only your company’s data', desc: 'It reads what the person asking could open themselves, nothing more.' },
+  { icon: <ShieldCheck className="h-5 w-5" />, title: 'Drafts stay drafts', desc: 'Write-ups, policies and updates it writes wait for you to publish them.' },
 ]
 
 export default function Home() {
   return (
     <main className="pt-16">
-      {/* Hero: a manager texting Sauce */}
-      <section className="relative overflow-hidden border-b border-warm-100">
-        <Backdrop />
-        <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-12 md:pb-20 md:pt-20">
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14">
-            <div className="relative z-10">
-              <Link href="/ai-assistant" className="group inline-flex items-center gap-2.5 rounded-full border border-warm-200 bg-white/80 py-1 pl-1 pr-3 text-sm shadow-[0_1px_2px_rgba(27,26,25,0.05)] transition-colors hover:border-warm-300">
-                <SauceMark size={24} title={null} />
-                <span className="font-medium text-warm-700 group-hover:text-warm-950">Meet Sauce, your café’s AI assistant</span>
-                <ArrowRight className="h-3.5 w-3.5 text-warm-400 transition-transform group-hover:translate-x-0.5" />
-              </Link>
+      <HomeHero />
 
-              <h1 className="mt-7 text-5xl font-semibold leading-[1.02] tracking-[-0.02em] text-warm-950 md:text-6xl lg:text-[4.25rem]">The café app you can talk to.</h1>
-
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-warm-600 md:text-xl">
-                Tell Sauce what needs doing, the way you’d text a manager. It gets the shift, the order or the write-up ready, and you tap Confirm. Behind it, Fork runs your schedule, checklists, vendor orders and team chat.
-              </p>
-
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link href={REGISTER_URL} target="_blank">
-                  <Button size="lg" className="h-11 px-6 text-base">
-                    {CTA_PRIMARY}
-                    <ArrowRight className="ml-1.5 h-4 w-4" />
-                  </Button>
-                </Link>
-                <Link href={DEMO_PATH}>
-                  <Button variant="outline" size="lg" className="h-11 px-6 text-base">
-                    {CTA_DEMO}
-                  </Button>
-                </Link>
-              </div>
-
-              <p className="mt-5 text-sm text-warm-500">Sauce comes with Premium · Ordering from vendors is free · Team plans from $39 per location</p>
-
-              <StoreBadges size="sm" className="mt-7" />
-            </div>
-
-            <div className="on-gradient relative lg:static">
-              <GradientStage />
-              <Phone className="relative">
-                <SauceChatPreview />
-              </Phone>
-            </div>
-          </div>
-
-          <div className="mt-16 border-t border-warm-100 pt-8">
-            <Segments label="Built for" />
+      {/* The people, hire to grow */}
+      <section id="people" className="scroll-mt-24 border-b border-warm-100">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <SectionHeading
+            title="Everything about the people who work for you"
+            lede="Each step happens in Fork, and what it leaves behind stays in the person’s file: the application, the signed forms, the courses, the reviews, the write-ups."
+          />
+          <div className="mt-10 md:mt-12">
+            <PeopleSteps />
           </div>
         </div>
       </section>
 
-      {/* What to ask */}
+      {/* The week */}
+      <section id="schedule" className="scroll-mt-24 border-b border-warm-100 bg-warm-50">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-12">
+            <h2 className="text-3xl font-semibold tracking-tight text-warm-950 md:text-4xl">Build the week by dragging it together</h2>
+            <p className="text-lg leading-relaxed text-warm-600">
+              Drop a template on an empty week, drag four shifts at once, copy last week and paste it here. The opening checklist rides on the shift, deliveries show on the day they arrive, and every phone has it when you publish.
+            </p>
+          </div>
+          <div className="mt-12">
+            <WeekBuilder />
+          </div>
+          <FeatureGrid className="mt-14 md:mt-16" columns={4} size="sm" items={schedulePoints} />
+        </div>
+      </section>
+
+      {/* The team talking */}
+      <section id="feed" className="scroll-mt-24 border-b border-warm-100">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <SectionHeading
+            title="A feed your team actually opens"
+            lede="Shout-outs with badges, birthdays and work anniversaries, course badges the day they’re earned, and updates people confirm they’ve read. The chat sits next to it: the whole crew, small groups and every vendor, in one list."
+          />
+          <div className="mt-12">
+            <FeedAndChat />
+          </div>
+        </div>
+      </section>
+
+      {/* The vendors */}
+      <section id="vendors" className="scroll-mt-24 border-b border-warm-100 bg-warm-50">
+        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="grid items-end gap-6 lg:grid-cols-2 lg:gap-12">
+            <h2 className="text-3xl font-semibold tracking-tight text-warm-950 md:text-4xl">Order from every vendor, in the same app</h2>
+            <p className="text-lg leading-relaxed text-warm-600">
+              Free on every plan, whether your vendors use Fork or not. Count on the closing shift, order what’s low, shop a roaster’s own store, and keep a thread with each vendor next to its orders.
+            </p>
+          </div>
+          <div className="mt-12">
+            <VendorTrio />
+          </div>
+          <p className="mt-8 text-[15px] text-warm-600">
+            Sell to cafés and restaurants?{' '}
+            <Link href="/sales" className="inline-flex items-center gap-1 font-semibold text-warm-950 underline underline-offset-4 hover:text-forest-700">
+              Your own store, routes and invoices, free
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Sauce */}
       <section id="sauce" className="scroll-mt-24 border-b border-warm-100">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <SectionHeading title="One sentence instead of five screens" lede="Pick one. Sauce makes the card the app would make, with the right people, days and items already filled in." />
-          <div className="mt-12 md:mt-14">
-            <SauceTasks />
+          <SectionHeading
+            title="Or skip the clicks. Ask Sauce."
+            lede="Type what you need the way you’d text a manager. Sauce fills in the shift, the order or the write-up and shows it to you on a card. Nothing happens until you tap the button."
+          />
+          <div className="mt-12">
+            <SauceVsClicks />
           </div>
-          <p className="mt-8 text-[15px] leading-relaxed text-warm-500">
-            Also: timecards, events, checklists and logs, to-dos, new employees, sales orders, service calls, FAQs and policies. And questions, like who is working Saturday or what is low on stock.
-          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-2">
+            <span className="mr-1.5 text-sm text-warm-500">Also ask it to</span>
+            {SAUCE_ASKS.map((a) => (
+              <span key={a} className="inline-flex h-9 items-center rounded-full border border-warm-200 bg-white px-3.5 text-sm text-warm-700">
+                {a}
+              </span>
+            ))}
+          </div>
           <div className="mt-14 border-t border-warm-100 pt-12">
             <FeatureGrid columns={4} items={trust} />
           </div>
+          <p className="mt-10 text-sm text-warm-500">
+            Sauce comes with Premium.{' '}
+            <Link href="/ai-assistant" className="font-medium text-warm-950 underline underline-offset-4 hover:text-forest-700">
+              More about Sauce
+            </Link>
+          </p>
         </div>
       </section>
 
-      {/* Where it lands: one day of the calendar, up close (sketch H, the owner's pick of 2026-11-23, after a week grid beside a chat window and then a week grid with a chat card were "crowded" and "so bad") */}
-      <section id="calendar" className="scroll-mt-24 border-b border-warm-100 bg-warm-50">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-20 md:py-28 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-          <SectionHeading title="It lands where everyone looks" lede="What Sauce makes goes on the schedule and the app's calendar, next to the shifts, checklists and deliveries already there. The people it touches hear about it in the chat." />
-          <CalendarDay />
-        </div>
-      </section>
-
-      {/* A day on Fork */}
-      <section id="day" className="scroll-mt-24 border-b border-warm-100">
-        <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
-          <SectionHeading title="Everything between opening and closing" lede="One café, one Tuesday, from the first clock-in to the closing checklist. Every stop is a real screen in Fork." />
-          <div className="mt-14 md:mt-16">
-            <DayTimeline stops={day} />
-          </div>
-        </div>
-      </section>
-
-      <ProductSuite />
-
-      {/* How it starts */}
+      {/* One app */}
       <section className="border-b border-warm-100">
         <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
-          <SectionHeading title="Up and running in an afternoon" />
-          <div className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
-            {steps.map((s) => (
-              <div key={s.step} className="border-t-2 border-warm-950 pt-6">
-                <span className="text-[13px] font-medium tabular-nums text-warm-400">{s.step}</span>
-                <h3 className="mb-2 mt-2 text-lg font-semibold text-warm-950">{s.title}</h3>
-                <p className="text-[15px] leading-relaxed text-warm-600">{s.description}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-16 border-t border-warm-100 pt-12 md:mt-20">
-            <SectionHeading title="No new hardware. Nobody forced to sign up." />
-            <FeatureGrid className="mt-10" columns={5} items={integrations} />
+          <SectionHeading title="One app instead of nine" />
+          <div className="mt-8">
+            <OneApp />
           </div>
         </div>
       </section>
 
+      <CampaignBanner />
       <PricingTeaser />
-      <CtaSection title="Tell Sauce what your café needs" lede="Ordering from vendors is free. Team plans from $39 per location, and Sauce comes with Premium." />
+      <CtaSection title="Bring your team into one app" lede="Ordering from vendors is free from day one. Add the schedule, the paperwork and the rest when you’re ready." />
     </main>
   )
 }

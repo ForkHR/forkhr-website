@@ -34,6 +34,7 @@ import FeatureRow from '@/components/marketing/FeatureRow'
 import ProductsNav from '@/components/marketing/ProductsNav'
 import CtaSection from '@/components/marketing/CtaSection'
 import IllustrationStory from '@/components/marketing/IllustrationStory'
+import ScheduleShowcase from '@/components/marketing/schedule/ScheduleShowcase'
 import {
   AiPreview,
   AppBlockerPreview,
@@ -50,7 +51,6 @@ import {
   RemindersPreview,
   ReportPreview,
   RoutePreview,
-  SchedulePreview,
   ServiceCallPreview,
   SopsPreview,
   StorefrontPreview,
@@ -262,10 +262,17 @@ export default function ProductsPage() {
         id="schedule"
         className="scroll-mt-36"
         plan="essential"
+        layout="wide"
+        frame="none"
         title="Build the week. Publish once."
-        lede="Drag shifts onto the week. Publish. Every phone gets a push."
-        bullets={['Templates, copy last week', 'Open shifts and trades, approved in a tap', 'Conflicts caught before publishing']}
-        preview={<SchedulePreview />}
+        lede="Approve a pick-up, put the closing checklist on the shift that closes, fill the open shift with someone who isn’t off. Publish, and their phone gets a push."
+        bullets={[
+          'Drag, copy and paste shifts; templates load a week',
+          'Open shifts and trades approved in a tap',
+          'Time off and availability flagged as you schedule',
+          'Checklists and counts on the shifts that do them (Premium)',
+        ]}
+        preview={<ScheduleShowcase />}
         previewTitle="Fork · Schedule · Main St"
       />
       <FeatureRow
@@ -427,7 +434,7 @@ export default function ProductsPage() {
         plan="premium"
         title="Answers from your own content"
         lede="Ask about a policy, a procedure or the schedule. It answers from what you published."
-        bullets={['Policies, FAQs, courses, schedule', 'Role-aware answers', 'Drafts messages and open shifts']}
+        bullets={['Policies, FAQs, courses, schedule', 'Role-aware answers', 'Prepares shifts, orders and updates for you to confirm']}
         preview={<AiPreview />}
         previewTitle="Fork · Assistant"
         href="/ai-assistant"
@@ -442,7 +449,7 @@ export default function ProductsPage() {
         plan="free"
         title="Every vendor order in one place"
         lede="Vendors on Fork or not. Orders go out as email, replies come back as chat."
-        bullets={['One-time and standing orders', 'Delivery days, cutoffs and minimums per vendor', 'Stock counts with par levels (Essential)']}
+        bullets={['One-time and recurring orders', 'Delivery days, cutoffs and minimums per vendor', 'Stock counts with par levels (Essential)']}
         preview={<SupplyPreview />}
         previewTitle="Fork · Supply · Orders"
         href="/supply"
@@ -543,8 +550,8 @@ export default function ProductsPage() {
         badge="New"
         plan="free"
         title="Bring your regulars back, by email"
-        lede="Guests join from your Wi-Fi, your guest page or a surprise bag order. Write from blocks or let Sauce draft it, and see what each email brought in."
-        bullets={['Customers and vendors brought in with Sync contacts', 'Automations that welcome a new guest by themselves', 'Opens, clicks and the orders made in the week after']}
+        lede="Guests join from your Wi-Fi, your guest page or a surprise bag order. Write from blocks or let Sauce draft it, and see who opened and clicked."
+        bullets={['Customers and vendors brought in with Sync contacts', 'Automations that welcome a new guest by themselves', 'Delivered, opens, clicks and unsubscribes for each email']}
         preview={<MarketingPreview />}
         previewTitle="Fork · Marketing"
         href="/email-marketing"

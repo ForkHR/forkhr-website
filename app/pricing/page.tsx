@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import Backdrop from '@/components/visual/Backdrop'
 import CtaSection from '@/components/marketing/CtaSection'
 import SectionHeading from '@/components/marketing/SectionHeading'
+import CampaignBanner from '@/components/marketing/campaign/CampaignBanner'
 import { FEATURE_GROUPS, TIERS, tierIncludes } from '@/lib/catalog'
 import { PRICING_FAQS as faqs } from '@/lib/pricing-faq'
 import { DEMO_PATH, GUARANTEE_DAYS, REFERRAL_REWARD_MONTHS, REGISTER_URL, SUPPORT_EMAIL, registerUrl } from '@/lib/site'
@@ -67,7 +68,9 @@ export default function PricingPage() {
             </a>
           </div>
 
-          <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <CampaignBanner variant="compact" className="mt-10" />
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {TIERS.map((tier) => (
               <div key={tier.key} className={cn('surface flex flex-col p-7', tier.popular && 'border-warm-950 ring-1 ring-warm-950')}>
                 <div className="flex items-center justify-between">

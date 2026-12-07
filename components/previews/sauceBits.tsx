@@ -62,11 +62,11 @@ export const SAUCE_TASKS: SauceTask[] = [
     ],
     confirm: 'Place order',
     doneLabel: 'Placed',
-    done: 'Placed. Bluebird got it by email, and it’s on the calendar for Thursday.',
+    done: 'Placed. Bluebird got it by email, and it shows on Thursday on the schedule.',
   },
   {
     key: 'swap',
-    request: 'Maya’s sick tomorrow. Give her opening shift to Luis',
+    request: 'Maya’s sick tomorrow. Give the opening shift to Luis',
     reply: 'Here’s the change. Luis is free from 6:30.',
     icon: CalendarDays,
     title: 'Change shift',

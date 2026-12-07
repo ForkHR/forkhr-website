@@ -137,7 +137,7 @@ const SCENARIOS: Scenario[] = [
       ],
       confirm: 'Place order',
       doneLabel: 'Placed',
-      done: 'Placed. On the calendar for Thursday.',
+      done: 'Placed. Bluebird got it by email.',
     },
     beats: [
       { t: 'idle', ms: 600 },

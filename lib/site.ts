@@ -10,12 +10,14 @@ export const LOGIN_URL = `${APP_URL}/login`
 /**
  * The app's sign-up carrying what the page already knows: `use` preselects a use on its
  * "What will you use Fork for?" screen (workplace, purchasing, sales; several with commas),
- * `plan` the tier its plan screen opens on.
+ * `plan` the tier its plan screen opens on, `promo` a promo code for its code box (the app's
+ * pages/auth/Register.jsx fills it in from ?promo=).
  */
-export const registerUrl = ({ use, plan }: { use?: string; plan?: string } = {}) => {
+export const registerUrl = ({ use, plan, promo }: { use?: string; plan?: string; promo?: string } = {}) => {
   const q = new URLSearchParams()
   if (use) q.set('use', use)
   if (plan) q.set('plan', plan)
+  if (promo) q.set('promo', promo)
   const s = q.toString()
   return s ? `${REGISTER_URL}?${s}` : REGISTER_URL
 }
@@ -61,3 +63,29 @@ export const SITE_TAGLINE = 'One app for the team, the shifts and the money. Fre
 
 export const SITE_DESCRIPTION =
   'Fork runs the whole business from one app: schedules, timecards, chat and performance reviews for your team, checklists, to-dos and a feed that keep every shift consistent, orders to your vendors and invoices to your customers, even when they are not on Fork.'
+
+/**
+ * The campaign the site's top bar and banner carry (2026-12-07, the owner: a 2027 campaign, 50% off the
+ * first 3 months, code BETTERCAFE27; the coupon and its promotion code are made in Fork's Stripe account).
+ * The app applies it: a code entered before the first payment waits and starts with the first paid
+ * month (the app's backend/utils/promoCodes.js), which is why the words say "your first 3 months of a
+ * paid plan". `endsOn` (YYYY-MM-DD, the last day it shows, on New York's clock) takes the bar and the
+ * banner down by themselves; null shows them until it is changed. Keep it to the promotion code's own
+ * end date in Stripe, or the site will offer a code the app turns down.
+ */
+export const CAMPAIGN = {
+  code: 'BETTERCAFE27',
+  name: 'New year, better café',
+  offer: '50% off your first 3 months',
+  endsOn: '2027-01-31' as string | null,
+}
+
+/** Whether the campaign still shows today. */
+export const campaignLive = (now = new Date()) => {
+  if (!CAMPAIGN.endsOn) return true
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(now)
+  return today <= CAMPAIGN.endsOn
+}
+
+/** Sign-up with the campaign's code already in the code box. */
+export const CAMPAIGN_URL = registerUrl({ promo: CAMPAIGN.code })

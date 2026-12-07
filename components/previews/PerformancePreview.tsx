@@ -1,130 +1,211 @@
 'use client'
 
-import { Check, Sparkles } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { Initials, Pill, RatingDots, SectionLabel, Toast, type PillTone } from './bits'
-import { useInView, useSequence } from './useSequence'
+import { Bar, Face, Pointer, Press, StatusPill, nudge, usePlayed, type Point, type Tone } from './played'
 
-// A 90-day review being written: the manager rates from the record Fork already keeps
-// (attendance, shift flags, shift work, training, recognition), proposes a raise, the owner approves
-// it and the new rate lands on the pay rate. Status names are the app's (pages/performance).
-const QUESTIONS = [
-  { text: 'Knows the job', value: 4 },
-  { text: 'Reliability', value: 5 },
-  { text: 'Teamwork', value: 4 },
-  { text: 'Guest care', value: 5 },
+/*
+ * Jordan's 90-day review being written, played (2026-12-07, the owner: the demos "look cheap and
+ * poor quality"). As in the app (frontend CLAUDE.md, "Writing a review is the questions with the
+ * others' answers on the scale, and the record beside them"): each question is a scale of five
+ * steps, Jordan's own answer sits on the step Jordan picked as their face, and the record Fork keeps
+ * from the schedule and the clock stands beside the questions (nobody types it). A raise proposed on
+ * the review goes to the owner to approve and lands on the pay rate.
+ *   1–4  the manager rates Reliability and Teamwork, each a step of the scale
+ *   5–6  proposes a raise: $17.00 → $18.25 an hour
+ *   7–8  Submit: the review waits on Dana Kim (the owner) for the raise
+ *   9    Dana approves; the raise is on Jordan's pay rate from Dec 28
+ */
+
+const WORDS = ['Below', 'Getting there', 'Meets', 'Exceeds', 'Outstanding']
+
+type Q = { key: string; text: string; self: number; mine: number; setAt?: number }
+const QUESTIONS: Q[] = [
+  { key: 'job', text: 'Knows the job', self: 4, mine: 4 },
+  { key: 'rel', text: 'Reliability', self: 5, mine: 5, setAt: 2 },
+  { key: 'team', text: 'Teamwork', self: 3, mine: 4, setAt: 4 },
+  { key: 'guest', text: 'Guest care', self: 4, mine: 5 },
 ]
 
 const RECORD = [
   { label: 'Shifts worked', value: '58 of 60' },
   { label: 'On time', value: '97%' },
-  { label: 'Absences', value: '2' },
   { label: 'Great shifts', value: '4' },
   { label: 'Covered for others', value: '3' },
   { label: 'Shift work done', value: '94%' },
-  { label: 'Courses', value: '2' },
-  { label: 'Recognitions', value: '★ 3' },
+  { label: 'Courses', value: '3 of 3' },
+  { label: 'Recognitions', value: '3' },
 ]
 
-const STATUS: { label: string; tone: PillTone }[] = [
-  { label: 'In progress', tone: 'warn' },
-  { label: 'Raise to approve', tone: 'plum' },
-  { label: 'Shared', tone: 'brand' },
-  { label: 'Completed', tone: 'ok' },
-]
+const STEPS = 9
+const DELAYS = [1300, 800, 1000, 800, 1000, 900, 1100, 900, 1500]
 
 export default function PerformancePreview({ className }: { className?: string }) {
-  const { ref, inView } = useInView<HTMLDivElement>()
-  const step = useSequence(9, { inView, ms: [450, 500, 450, 450, 450, 700, 900, 1400, 1200], holdMs: 3400 })
-  const rated = Math.max(0, Math.min(QUESTIONS.length, step - 1))
-  const status = step >= 9 ? STATUS[3] : step >= 8 ? STATUS[2] : step >= 7 ? STATUS[1] : STATUS[0]
-  const raise = step >= 9 ? { label: 'On their pay rate', tone: 'ok' as const } : step >= 8 ? { label: 'Approved', tone: 'ok' as const } : { label: 'Waiting for approval', tone: 'plum' as const }
+  const { ref, step, animate, at } = usePlayed(STEPS, { ms: DELAYS, holdMs: 2400 })
+
+  const answered = (q: Q) => (q.setAt == null ? true : step >= q.setAt)
+  const raiseOn = step >= 6
+  const submitted = step >= 8
+  const approved = step >= 9
+  const status: { tone: Tone; words: string } = approved
+    ? { tone: 'ok', words: 'Raise approved' }
+    : submitted
+      ? { tone: 'warn', words: 'Raise to approve' }
+      : { tone: 'brand', words: 'In progress' }
+  const done = QUESTIONS.filter(answered).length
+
+  const CURSOR: Record<number, Point | null> = {
+    0: null,
+    1: at('step-rel-5'),
+    2: at('step-rel-5'),
+    3: at('step-team-4'),
+    4: at('step-team-4'),
+    5: at('raise-switch'),
+    6: at('raise-switch'),
+    7: at('submit'),
+    8: nudge(at('submit'), -60, 44),
+    9: null,
+  }
+  const cursor = animate ? (CURSOR[step] ?? null) : null
 
   return (
     <div ref={ref} className={cn('relative text-warm-950', className)}>
-      <div className="flex items-center gap-3 border-b border-warm-100 px-4 py-3">
-        <Initials name="Maya Chen" size={34} />
-        <div className="min-w-0 flex-1">
-          <div className="text-[13px] font-semibold">Maya Chen</div>
-          <div className="truncate text-[10.5px] text-warm-500">Barista · Main St · 90-day review</div>
-        </div>
-        <Pill tone={status.tone}>{status.label}</Pill>
+      {/* The review's head */}
+      <div className="flex items-center gap-3 border-b border-warm-100 px-5 py-3.5">
+        <Face who="jordan" size={38} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-semibold">Jordan Lee · 90-day review</span>
+          <span className="block truncate text-[12.5px] text-warm-500">New barista · Main St · due Dec 28</span>
+        </span>
+        <StatusPill tone={status.tone}>{status.words}</StatusPill>
       </div>
 
-      <div className="grid grid-cols-1 @lg:grid-cols-[minmax(0,1fr)_190px]">
+      <div key={step === 0 ? 'fresh' : 'on'} className={cn('grid grid-cols-1 @lg:grid-cols-[minmax(0,1fr)_178px]', animate && step === 0 && 'pv-fade-in')}>
         <div className="min-w-0">
-          {/* Narrow frames: the record as three numbers above the questions */}
-          <div className="grid grid-cols-3 gap-px border-b border-warm-100 bg-warm-100 @lg:hidden">
-            {RECORD.slice(0, 2)
-              .concat(RECORD[3])
-              .map((r) => (
-                <div key={r.label} data-on={step >= 1} className="pv-item bg-white px-3 py-2">
-                  <div className="truncate text-[9.5px] text-warm-400">{r.label}</div>
-                  <div className="text-[13px] font-semibold tabular-nums">{r.value}</div>
-                </div>
-              ))}
+          {/* Narrow: the record as three figures over the questions */}
+          <div className="grid grid-cols-3 border-b border-warm-100 bg-[#FCFBFA] @lg:hidden">
+            {[RECORD[0], RECORD[1], RECORD[4]].map((r, i) => (
+              <div key={r.label} className={cn('px-4 py-2.5', i > 0 && 'border-l border-warm-100')}>
+                <div className="truncate text-[12px] text-warm-500">{r.label}</div>
+                <div className="text-[14px] font-semibold tabular-nums">{r.value}</div>
+              </div>
+            ))}
           </div>
 
-          <SectionLabel right="Dana W. · manager">Manager review</SectionLabel>
-          {QUESTIONS.map((q, i) => {
-            const on = rated > i
+          <div className="flex items-center justify-between px-5 pb-1 pt-3 text-[12px] text-warm-500">
+            <span>Your review · {done} of 4 answered</span>
+            <span className="flex items-center gap-1.5">
+              <Face who="jordan" size={16} /> Jordan’s answer
+            </span>
+          </div>
+
+          {QUESTIONS.map((q) => {
+            const on = answered(q)
             return (
-              <div key={q.text} className="flex items-center gap-3 border-b border-warm-100 px-4 py-2">
-                <span className="min-w-0 flex-1 truncate text-[12px] font-medium">{q.text}</span>
-                <RatingDots value={on ? q.value : 0} />
-                <span className={cn('pv-swap w-3 text-right text-[11px] font-semibold tabular-nums', on ? 'text-warm-950' : 'text-transparent')}>{q.value}</span>
+              <div key={q.key} className="flex items-center gap-3 border-b border-warm-100 px-5 py-2.5">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[13.5px] font-medium">{q.text}</span>
+                  <span className={cn('block h-[17px] truncate text-[12px] transition-colors duration-300', on ? 'text-warm-500' : 'text-transparent')}>{WORDS[q.mine - 1]}</span>
+                </span>
+                <span className="flex shrink-0 gap-1">
+                  {[1, 2, 3, 4, 5].map((n) => {
+                    const picked = on && n === q.mine
+                    return (
+                      <span
+                        key={n}
+                        data-wb={`step-${q.key}-${n}`}
+                        className={cn(
+                          'relative inline-flex h-[30px] w-[30px] items-center justify-center rounded-lg text-[12.5px] font-semibold tabular-nums transition-colors duration-200',
+                          picked ? 'bg-warm-950 text-white' : 'bg-warm-100 text-warm-500',
+                        )}
+                      >
+                        {n}
+                        {n === q.self && (
+                          <span className="absolute -right-1.5 -top-1.5">
+                            <Face who="jordan" size={16} ring />
+                          </span>
+                        )}
+                        <Press on={animate && q.setAt === step && n === q.mine} delay={0} />
+                      </span>
+                    )
+                  })}
+                </span>
               </div>
             )
           })}
 
-          <div data-on={step >= 6} className="pv-item flex items-center justify-between gap-3 border-b border-warm-100 px-4 py-2.5">
-            <span className="text-[11px] text-warm-500">Overall rating</span>
-            <span className="text-[12px] font-semibold">
-              4 / 5 <span className="font-normal text-warm-500">· Exceeds expectations</span>
-            </span>
+          {/* A raise, proposed on the review */}
+          <div className="px-5 py-3">
+            <div className="flex items-center gap-3">
+              <span className="flex-1 text-[13.5px] font-medium">Propose a raise</span>
+              <span data-wb="raise-switch" className={cn('relative inline-flex h-[22px] w-[38px] items-center rounded-full p-[3px] transition-colors duration-200', raiseOn ? 'bg-warm-950' : 'bg-warm-200')}>
+                <span className={cn('h-4 w-4 rounded-full bg-white shadow transition-transform duration-200', raiseOn && 'translate-x-4')} />
+                <Press on={animate && step === 6} delay={0} />
+              </span>
+            </div>
+            {/* The pay line keeps its room, so the screen never changes height */}
+            <div className={cn('mt-2 flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 ring-1 transition-colors duration-300', raiseOn ? 'bg-[#FCFBFA] ring-warm-100' : 'bg-transparent ring-warm-100/60')}>
+              <span className="text-[14px] font-semibold tabular-nums">
+                $17.00
+                {raiseOn && (
+                  <span className="pv-fade-in">
+                    {' '}
+                    <span className="font-normal text-warm-400">→</span> $18.25
+                  </span>
+                )}
+                <span className="text-[12px] font-medium text-warm-500"> an hour</span>
+              </span>
+              {approved ? (
+                <StatusPill tone="ok" className="pv-fade-in">
+                  <Check className="mr-1 h-3 w-3" strokeWidth={3} />
+                  From Dec 28
+                </StatusPill>
+              ) : (
+                <span className="text-[12.5px] text-warm-500">{raiseOn ? '+7.4%' : 'Pay now'}</span>
+              )}
+            </div>
           </div>
 
-          <div data-on={step >= 7} className="pv-item px-4 py-2.5">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[11px] text-warm-500">Raise</span>
-              <Pill tone={raise.tone}>{raise.label}</Pill>
-            </div>
-            <div className="mt-1 flex items-baseline justify-between gap-3">
-              <span className="text-[13px] font-semibold tabular-nums">
-                $17.00 <span className="text-warm-400">→</span> $18.25<span className="text-[11px] font-medium text-warm-500">/hr</span>
-              </span>
-              <span className="text-[10.5px] text-warm-500">+7.4% · starts Oct 27</span>
-            </div>
+          <div className="flex items-center justify-between gap-3 border-t border-warm-100 px-5 py-3">
+            <span className="text-[12.5px] text-warm-500">
+              Overall <b className="font-semibold text-warm-950">4.5</b> · Exceeds
+            </span>
+            <span data-wb="submit" className={cn('relative inline-flex h-9 items-center rounded-full px-4 text-[13.5px] font-semibold transition-colors duration-300', submitted ? 'bg-warm-100 text-warm-500' : 'bg-warm-950 text-white')}>
+              {submitted ? 'Submitted' : 'Submit review'}
+              <Press on={animate && step === 7} />
+            </span>
           </div>
         </div>
 
-        {/* Wide frames: the whole record beside the questions */}
-        <aside className="hidden border-l border-warm-100 bg-warm-50 @lg:block">
-          <div className="px-3.5 pb-1 pt-3">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-warm-400">Record</div>
-            <div className="text-[10px] text-warm-400">Jul 28 – Oct 25 · from the schedule and clock</div>
-          </div>
-          {RECORD.map((r, i) => (
-            <div key={r.label} data-on={step >= 1} className="pv-item flex items-center justify-between gap-2 border-b border-warm-100 px-3.5 py-[7px] last:border-b-0" style={{ transitionDelay: `${i * 55}ms` }}>
-              <span className="truncate text-[10.5px] text-warm-500">{r.label}</span>
-              <span className="text-[11.5px] font-semibold tabular-nums">{r.value}</span>
-            </div>
-          ))}
-          <div data-on={step >= 1} className="pv-item mx-3.5 mb-3 mt-2 flex items-start gap-1.5 rounded-md bg-white px-2 py-1.5 text-[9.5px] leading-snug text-warm-500 ring-1 ring-warm-100">
-            <Sparkles className="mt-px h-3 w-3 shrink-0 text-forest-500" />
-            Filled in by Fork. Nobody typed it.
+        {/* Wide: the whole record beside the questions */}
+        <aside className="hidden border-l border-warm-100 bg-[#FCFBFA] px-4 py-3 @lg:block">
+          <div className="text-[13.5px] font-semibold">The record</div>
+          <div className="text-[12px] leading-snug text-warm-500">Sep 29 – Dec 27 · from the schedule and the clock</div>
+          <div className="mt-2">
+            {RECORD.map((r) => (
+              <div key={r.label} className="flex items-center justify-between gap-2 border-b border-warm-100 py-[7px] last:border-b-0">
+                <span className="truncate text-[12.5px] text-warm-600">{r.label}</span>
+                <span className="text-[13px] font-semibold tabular-nums">{r.value}</span>
+              </div>
+            ))}
           </div>
         </aside>
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-warm-100 px-4 py-2.5 text-[10.5px] text-warm-400">
-        <span className="truncate">Next automatic review: Luis Ortega, day 90 on Nov 3</span>
-        <span className="shrink-0">2 of 6 due this month</span>
-      </div>
+      {animate && (
+        <div className="pointer-events-none absolute bottom-3.5 left-1/2 @lg:left-[calc(50%-89px)]">
+          <Bar on={step === 8} className="pr-[18px]">
+            <Face who="kim" size={22} className="mr-2" />
+            <span className="text-[14px] font-semibold">Sent to Dana Kim to approve the raise</span>
+          </Bar>
+          <Bar on={approved} className="bg-ok-700 pr-[18px]">
+            <Check className="mr-2 h-4 w-4" strokeWidth={2.6} />
+            <span className="text-[14px] font-semibold">Dana approved · $18.25 an hour from Dec 28</span>
+          </Bar>
+        </div>
+      )}
 
-      <Toast on={step >= 9}>
-        <Check className="h-3.5 w-3.5 text-ok-500" /> Pay rate updated · $18.25/hr from Oct 27
-      </Toast>
+      <Pointer at={cursor} />
     </div>
   )
 }

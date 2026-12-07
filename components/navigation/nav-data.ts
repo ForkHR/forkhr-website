@@ -6,7 +6,6 @@ import {
   Briefcase,
   Building2,
   CalendarDays,
-  CalendarRange,
   ClipboardCheck,
   ClipboardList,
   Clock,
@@ -71,8 +70,9 @@ export type ProductGroup = {
 /*
  * The site is a café's (2026-11-23, the owner on the Sauce-led home page: "what about main page and other
  * products/solutions etc. how should that be?"). Its products are sorted by who each one is for, the
- * way the home page's suite reads: your team, your shop, your vendors, your customers. The Calendar
- * and the Chat, which every tool lands in, are rows of the team's and the shop's groups.
+ * way the home page's suite reads: your team, your shop, your vendors, your customers. The Chat is a
+ * row of the team's group. There is no Calendar row: the web app's Calendar page was removed on
+ * 2026-12-06 (the schedule shows deliveries and posts now).
  *
  * The header is Products · Solutions · Pricing (the owner: the busier one was "very busy", and Sauce beside
  * Products was "not a good spot"). Each menu is a rail of groups with one group's tools beside it, each
@@ -112,12 +112,11 @@ const team: ProductGroup = {
 const shop: ProductGroup = {
   key: 'shop',
   label: 'Your shop',
-  sub: 'Calendar, checklists, reports',
+  sub: 'Checklists, reminders, reports',
   icon: ClipboardCheck,
   href: '/products',
   pitch: 'Every opening, closing and temp check done the same way, to-dos that get done, reminders at the right moment, and a feed people confirm they read.',
   items: [
-    { name: 'Calendar', desc: 'Every day in the app: shifts, checklists, deliveries', icon: CalendarRange, href: '/#calendar' },
     { name: 'Checklists & to-dos', desc: 'Opening, closing, temps, waste, to-dos', icon: ClipboardCheck, href: '/sops' },
     { name: 'Reminders', desc: 'Shift, clock-out and break reminders', icon: BellRing, href: '/reminders' },
     { name: 'App blocker', desc: 'Phones away during shifts', icon: ShieldBan, href: '/app-blocker' },

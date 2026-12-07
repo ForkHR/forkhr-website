@@ -313,6 +313,19 @@
     animation: pv-bar-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
+  /* The home page's week (components/marketing/home/WeekBuilder.tsx): a shift dropping into its day
+     from a template (each day a beat later, as the app drops them), and one landing where it was dragged */
+  .wb-drop {
+    animation: wb-drop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .wb-land {
+    animation: wb-land 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  /* A checklist's pill popping onto the shift it was dropped on */
+  .wb-pill-in {
+    animation: wb-pill-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+  }
+
   /* Live dot */
   .pv-live {
     position: relative;
@@ -388,7 +401,7 @@
     .pv-item, .pv-pop, .pv-slide-r, .pv-grow, .pv-fill, .pv-swap, .pv-path {
       transition: none !important;
     }
-    .pv-live::after, .pv-typing span, .pv-imsg-dots span, .pv-imsg-pop, .marquee, .pv-bar-in, .pv-msg-in, .pv-tap, .pv-caret {
+    .pv-live::after, .pv-typing span, .pv-imsg-dots span, .pv-imsg-pop, .marquee, .pv-bar-in, .pv-msg-in, .pv-tap, .pv-caret, .wb-drop, .wb-land, .wb-pill-in {
       animation: none !important;
     }
   }
@@ -474,6 +487,18 @@
   @keyframes pv-msg-in {
     from { opacity: 0; transform: translateY(10px) scale(0.98); }
     to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes wb-drop {
+    from { opacity: 0; transform: translateY(-16px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes wb-pill-in {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes wb-land {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
   }
   @keyframes pv-tap {
     0% { box-shadow: 0 0 0 0 rgba(27, 26, 25, 0.35); }
